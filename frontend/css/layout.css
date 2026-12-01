@@ -1,0 +1,2 @@
+﻿.wrap { width: min(var(--container-width), var(--container-max)); margin-inline: auto; }
+

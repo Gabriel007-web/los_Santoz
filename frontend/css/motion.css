@@ -1,0 +1,30 @@
+﻿.motion-active .progress { display: block; transform: scaleX(var(--progress, 0)); }
+.motion-active [data-depth] { translate: 0 var(--parallax, 0px); }
+.motion-active [data-reveal].entered { animation: enter .65s ease-out both; }
+.motion-active .art [data-reveal].entered { animation: paint .85s ease-out both; }
+.motion-active .hero.is-visible .mascots img { animation: breathe 4.5s ease-in-out infinite; transform-origin: bottom center; }
+.motion-active .hero.is-visible .mascots img + img { animation-delay: -2s; }
+.motion-active .button, .motion-active .card img { transition: transform .25s ease; }
+.motion-active .button:hover, .motion-active .button:focus-visible { transform: translateY(-2px); }
+.motion-active .button:active { transform: translateY(1px); }
+@media (hover: hover) and (pointer: fine) {
+  .motion-active [data-tilt] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .22s ease-out; }
+  .motion-active .card:hover img { transform: scale(1.045); }
+}
+@keyframes enter {
+  from { opacity: .45; transform: translateY(var(--entry-offset, 12px)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes paint {
+  from { opacity: .25; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+@keyframes breathe {
+  50% { transform: translateY(-2px) rotate(1deg) scaleY(1.012); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-depth] { translate: none !important; }
+  [data-tilt], .button, .card img { transform: none !important; }
+}
+

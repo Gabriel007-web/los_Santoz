@@ -1,0 +1,15 @@
+﻿.skip {
+  position: fixed;
+  z-index: 10;
+  top: var(--space-2);
+  left: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-size);
+  padding: var(--space-3);
+  background: var(--paper);
+  color: var(--charcoal);
+  transform: translateY(-150%);
+}
+.skip:focus { transform: translateY(0); }
+

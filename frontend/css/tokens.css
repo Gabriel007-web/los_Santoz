@@ -1,0 +1,41 @@
+﻿:root {
+  --charcoal: #171B20;
+  --olive-black: #191A14;
+  --brown: #30251C;
+  --petrol: #293D50;
+  --moss: #354524;
+  --olive: #536127;
+  --brick: #793B32;
+  --mustard: #AD8939;
+  --cream: #D8C6A3;
+  --paper: #f4e8d0;
+  --display: Impact, "Arial Black", system-ui, sans-serif;
+  --body: system-ui, sans-serif;
+  --text-size: 1rem;
+  --text-leading: 1.55;
+  --heading-leading: 1;
+  --wordmark-size: 1.45rem;
+  --title-size: clamp(2.6rem, 9vw, 6rem);
+  --section-size: clamp(1.4rem, 4vw, 2rem);
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: clamp(1.5rem, 5vw, 4rem);
+  --line: 1px;
+  --accent-line: .25rem;
+  --focus-width: 3px;
+  --target-size: 44px;
+  --container-width: 94%;
+  --container-max: 90rem;
+  --motion-quick: 180ms;
+  --motion-standard: 350ms;
+  --motion-ease: ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-quick: 0ms;
+    --motion-standard: 0ms;
+  }
+}
+
+
