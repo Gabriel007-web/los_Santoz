@@ -15,7 +15,11 @@ export function initNavigation() {
   const search = document.querySelector('#buscar');
   if (!search) return;
   search.closest('.catalog-search').hidden = false;
-  document.querySelector('[data-search-shortcut]')?.addEventListener('click', () => search.focus({ preventScroll: true }));
+  document.querySelector('[data-search-shortcut]')?.addEventListener('click', event => {
+    event.preventDefault();
+    search.scrollIntoView({ block: 'center' });
+    search.focus({ preventScroll: true });
+  });
   const feedback = document.querySelector('#busca-status');
   const items = [...document.querySelectorAll('[data-catalog-item]')].map(item => ({
     item, label: normalize(item.querySelector('strong').textContent)

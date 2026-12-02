@@ -8,6 +8,8 @@
   <link rel="icon" href="assets/editorial/logo-ls-260.webp" type="image/webp">
   <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/editorial/hero-city-mobile.webp" as="image" media="(max-width: 600px)" fetchpriority="high">
+  <link rel="preload" href="assets/editorial/hero-city.webp" as="image" media="(width > 600px)" fetchpriority="high">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/home.css">
@@ -33,7 +35,7 @@
       <div class="hero-stage" aria-hidden="true">
         <picture class="hero-photo">
           <source media="(max-width: 600px)" srcset="assets/editorial/hero-city-mobile.webp">
-          <img src="assets/editorial/hero-city.webp" width="1200" height="1040" alt="" fetchpriority="high">
+          <img src="assets/editorial/hero-city.webp" width="1200" height="1040" alt="" decoding="async" fetchpriority="high">
         </picture>
         <div class="hero-veil"></div>
         <span class="hero-ghost">LS</span>
@@ -45,18 +47,19 @@
         <svg class="street-star" viewBox="0 0 100 100" aria-hidden="true"><path d="m51 5 7 35 34-12-25 25 23 25-34-13-9 29-6-30-34 11 24-23L8 31l33 9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
         <picture class="sprite hero-jeje" aria-hidden="true">
           <source media="(max-width: 600px)" srcset="assets/editorial/jeje-frente-mobile.webp">
-          <img src="assets/editorial/jeje-frente-desktop.webp" width="346" height="820" alt="">
+          <img src="assets/editorial/jeje-frente-desktop.webp" width="346" height="820" alt="" decoding="async" fetchpriority="low">
         </picture>
         <picture class="sprite hero-vtt" aria-hidden="true">
           <source media="(max-width: 600px)" srcset="assets/editorial/vtt-oculos-mobile.webp">
-          <img src="assets/editorial/vtt-oculos-desktop.webp" width="294" height="820" alt="">
+          <img src="assets/editorial/vtt-oculos-desktop.webp" width="294" height="820" alt="" decoding="async" fetchpriority="low">
         </picture>
         <div class="stage-credit type-label"><span>Jeje</span><span>Vtt</span></div>
       </div>
       <div class="shell hero-inner">
         <div class="hero-copy">
           <picture class="hero-brand-art">
-            <img src="assets/editorial/logo-ls-260.webp" srcset="assets/editorial/logo-ls-260.webp 260w, assets/editorial/logo-ls-480.webp 480w" sizes="(max-width: 600px) 104px, 176px" width="260" height="206" alt="Logo LS Multimarcas">
+            <source media="(max-width: 600px)" srcset="assets/editorial/logo-ls-180.webp">
+            <img src="assets/editorial/logo-ls-260.webp" srcset="assets/editorial/logo-ls-260.webp 260w, assets/editorial/logo-ls-480.webp 480w" sizes="(max-width: 600px) 104px, 176px" width="260" height="206" alt="Logo LS Multimarcas" decoding="async" fetchpriority="low">
           </picture>
           <p class="eyebrow type-label">Aracaju, SE <span aria-hidden="true">/</span> Streetwear</p>
           <h1 lang="en" id="home-title" aria-label="From the streets"><span class="type-line"><span>From the</span></span> <span class="type-line accent-line"><span>Streets.</span></span></h1>

@@ -23,3 +23,7 @@ __pycache__/
 *.log
 Thumbs.db
 .DS_Store
+
+# Auditorias locais
+/test-artifacts/
+/.pytest_tmp/
