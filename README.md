@@ -2,6 +2,14 @@
 
 Frontend estático em HTML, CSS e JavaScript. O código atual contém a home e uma prévia visual de desenvolvimento. A área de catálogo lista as categorias existentes. Para vender, são necessários os produtos e os pontos de integração de estoque, conta, carrinho, checkout e pedidos.
 
+## Abrir pelo Live Server no VS Code
+
+1. Em **Arquivo > Abrir Pasta**, abra a raiz de `Los-Santoz-Projeto`.
+2. Se houver uma sessão do Live Server aberta, execute **Live Server: Stop Live Server** na paleta de comandos.
+3. Abra `frontend/index.html` e clique em **Go Live**. Use o endereço aberto pela extensão, normalmente `http://127.0.0.1:5500/`.
+
+A raiz pública é `frontend/`. A configuração em `.vscode/settings.json` aplica essa raiz ao Live Server e o servidor Node usa a mesma pasta. Ambos servem o mesmo HTML, CSS, módulos JavaScript e ativos locais.
+
 ## Rodar no PowerShell
 
 ```powershell
@@ -16,7 +24,7 @@ python -m pytest -q -p no:cacheprovider --basetemp ".pytest_tmp"
 Get-ChildItem frontend,tests -Recurse -File -Include *.js,*.cjs | ForEach-Object { node --check $_.FullName }
 ```
 
-Com Playwright e Edge disponíveis, execute `node tests/browser.cjs` com o servidor em execução. As capturas ficam em `test-artifacts/`. Para revisar à mão no DevTools, use a barra de dispositivos, Tab e a opção `prefers-reduced-motion` na aba Rendering.
+Com Playwright e Edge disponíveis, execute `node tests/browser.cjs` com o servidor Node em execução. Para usar o Live Server, defina `$env:LS_QA_URL = 'http://127.0.0.1:5500/'` com a porta indicada pelo VS Code e execute o mesmo teste. As capturas ficam em `test-artifacts/`. No DevTools, use a barra de dispositivos, Tab e a opção `prefers-reduced-motion` na aba Rendering.
 
 ## Tipografia e movimento
 

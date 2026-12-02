@@ -3,7 +3,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { chromium } = require('playwright');
 
-const base = 'http://localhost:5600/';
+const base = new URL('/', process.env.LS_QA_URL || 'http://localhost:5600/');
 const out = path.resolve(process.env.LS_QA_OUTPUT || 'test-artifacts');
 const widths = [360, 390, 430, 768, 1280];
 
@@ -29,7 +29,7 @@ async function check(page, width) {
     if (response.status() >= 400) errors.push(response.url() + ' ' + response.status());
   });
 
-  await page.goto(base);
+  await page.goto(base.href);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(() => document.documentElement.classList.contains('motion-active'));
   await noOverflow(page);
@@ -103,7 +103,7 @@ async function check(page, width) {
     .filter(resource => resource.name.endsWith('.woff2')).reduce((sum, resource) => sum + resource.encodedBodySize, 0));
   assert(fontBytes <= 160000);
 
-  await page.goto(base + 'pages/visual-preview.html');
+  await page.goto(new URL('pages/visual-preview.html', base).href);
   await page.evaluate(() => document.fonts.ready);
   await noOverflow(page);
   assert.deepEqual(errors, []);
@@ -122,7 +122,7 @@ async function main() {
 
     const zoom = await browser.newPage({ viewport: { width: 640, height: 450 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
     for (const route of ['', 'pages/visual-preview.html']) {
-      await zoom.goto(base + route);
+      await zoom.goto(new URL(route, base).href);
       await zoom.evaluate(() => document.fonts.ready);
       await noOverflow(zoom);
       await zoom.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
@@ -131,7 +131,7 @@ async function main() {
     await zoom.close();
 
     const plain = await browser.newPage({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
-    await plain.goto(base);
+    await plain.goto(base.href);
     await plain.getByText('Menu', { exact: true }).click();
     await plain.getByRole('navigation', { name: 'Navegação móvel' }).getByRole('link', { name: 'Coleção' }).click();
     assert.equal(new URL(plain.url()).hash, '#colecao');
