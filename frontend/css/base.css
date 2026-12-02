@@ -1,9 +1,0 @@
-﻿html { background: var(--charcoal); color: var(--paper); }
-body { font: var(--text-size)/var(--text-leading) var(--body); }
-a { color: inherit; }
-:focus-visible {
-  outline: var(--focus-width) solid var(--paper);
-  outline-offset: var(--focus-width);
-  box-shadow: 0 0 0 var(--focus-width) var(--charcoal);
-}
-

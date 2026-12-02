@@ -1,30 +1,142 @@
-﻿.motion-active .progress { display: block; transform: scaleX(var(--progress, 0)); }
-.motion-active [data-depth] { translate: 0 var(--parallax, 0px); }
-.motion-active [data-reveal].entered { animation: enter .65s ease-out both; }
-.motion-active .art [data-reveal].entered { animation: paint .85s ease-out both; }
-.motion-active .hero.is-visible .mascots img { animation: breathe 4.5s ease-in-out infinite; transform-origin: bottom center; }
-.motion-active .hero.is-visible .mascots img + img { animation-delay: -2s; }
-.motion-active .button, .motion-active .card img { transition: transform .25s ease; }
-.motion-active .button:hover, .motion-active .button:focus-visible { transform: translateY(-2px); }
-.motion-active .button:active { transform: translateY(1px); }
-@media (hover: hover) and (pointer: fine) {
-  .motion-active [data-tilt] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .22s ease-out; }
-  .motion-active .card:hover img { transform: scale(1.045); }
+/* The carousel shares the storefront wall and uses its own clipping only for transitions. */
+.visually-hidden {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
 }
-@keyframes enter {
-  from { opacity: .45; transform: translateY(var(--entry-offset, 12px)); }
-  to { opacity: 1; transform: translateY(0); }
+.slide-stage { display:grid; overflow:clip; touch-action:pan-y; }
+.slide {
+  grid-area:1 / 1;
+  display:grid;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  align-items:center;
+  gap:clamp(.5rem,2vw,2rem);
+  min-height:clamp(22rem,36vw,31rem);
+  visibility:hidden;
 }
-@keyframes paint {
-  from { opacity: .25; clip-path: inset(0 100% 0 0); }
-  to { opacity: 1; clip-path: inset(0); }
+.slide[data-active] { visibility:visible; z-index:1; }
+.slide-copy { position:relative; z-index:1; padding:1rem .25rem; }
+.slide-copy .kicker { color:var(--muted); text-transform:uppercase; }
+.slide-copy h2 { font-size:clamp(2.4rem,5.8vw,5.6rem); line-height:.98; max-width:11ch; }
+.slide-copy h2+p { margin:1rem 0 1.2rem; }
+.slide-art { min-width:0; position:relative; }
+.slide-characters {
+  transform:translate3d(var(--character-x,0),var(--character-y,0),0);
+  transition:transform 160ms ease-out;
 }
-@keyframes breathe {
-  50% { transform: translateY(-2px) rotate(1deg) scaleY(1.012); }
+.slide-characters img {
+  width:100%;
+  max-height:31rem;
+  object-fit:contain;
+  mask-image:linear-gradient(90deg,transparent,#000 20%,#000 82%,transparent),linear-gradient(0deg,transparent,#000 2%,#000 98%,transparent);
+  mask-composite:intersect;
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  [data-depth] { translate: none !important; }
-  [data-tilt], .button, .card img { transform: none !important; }
+.slide[data-active] .slide-characters img { animation:characters-in 520ms ease-out both; }
+@keyframes characters-in { from { opacity:0; transform:translateX(12px); } to { opacity:1; transform:none; } }
+.slide-editorial {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.85rem;
+  padding:4% 3%;
+}
+.slide-editorial img { width:100%; align-self:center; aspect-ratio:3/2; object-fit:contain; }
+.slide-editorial img:last-child { margin-top:22%; }
+.carousel-controls { display:flex; flex-wrap:wrap; align-items:center; gap:.15rem; padding:.25rem 0; }
+.carousel-controls button,.ticker button {
+  min-height:44px;
+  min-width:44px;
+  background:transparent;
+  border:1px solid transparent;
+  color:var(--muted);
+  transition:color var(--ease), background var(--ease), border-color var(--ease);
+}
+.carousel-controls button:hover,.ticker button:hover {
+  background:var(--charcoal);
+  border-color:var(--graphite);
+  color:var(--white);
+}
+.carousel-controls button[data-step] { font-size:1.5rem; line-height:1; }
+.slide-dot span { display:block; height:2px; width:1.1rem; margin:auto; background:var(--concrete); transition:background var(--ease); }
+.slide-dot[aria-current] span { background:var(--white); height:3px; }
+.play-toggle,.ticker button { font-size:.875rem; padding-inline:.55rem; }
+.slide-progress { flex:1; min-width:5rem; height:2px; margin-left:.5rem; background:var(--graphite); }
+.slide-progress span { display:block; height:100%; background:var(--white); transform-origin:left center; transform:scaleX(0); }
+.ticker { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.6rem; padding-block:.6rem; }
+.ticker-window { min-width:0; overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent); }
+.ticker-track { display:flex; width:max-content; animation:ticker-scroll 42s linear infinite; }
+.ticker-track span { padding-inline:1.1rem; white-space:nowrap; color:var(--muted); font-size:.8125rem; font-weight:700; letter-spacing:.12em; }
+.ticker-paused .ticker-track,.ticker:hover .ticker-track,.ticker:focus-within .ticker-track { animation-play-state:paused; }
+@keyframes ticker-scroll { to { transform:translateX(-33.333333%); } }
+
+.card-detail {
+  position:absolute;
+  inset:0;
+  opacity:0;
+  background:var(--charcoal);
+  transform:scale(.985);
+}
+.card-image img { transition:opacity var(--ease), filter var(--ease), transform var(--ease); }
+.card-action {
+  position:absolute;
+  inset:auto .45rem .45rem auto;
+  padding:.25rem .5rem;
+  background:var(--black);
+  color:var(--white);
+  font-size:.8125rem;
+  opacity:0;
+  transform:translateY(3px);
+  transition:opacity var(--ease), transform var(--ease);
+}
+.product-card a:is(:hover,:focus-visible) .card-detail { opacity:1; transform:none; }
+.product-card a:is(:hover,:focus-visible) .card-action { opacity:1; transform:none; }
+.card-meta { transition:color var(--ease); }
+.product-card a:is(:hover,:focus-visible) .card-meta { color:#f0f0f0; }
+.size-list span,input:not([type=radio]),select { transition:background var(--ease), border-color var(--ease); }
+.size-list input:not(:disabled):hover+span { border-color:var(--white); }
+input:not([type=radio]):hover,select:hover { border-color:var(--white); }
+.revealed { animation:reveal-in 420ms ease-out both; }
+.product-card.revealed:nth-child(2) { animation-delay:45ms; }
+.product-card.revealed:nth-child(3) { animation-delay:90ms; }
+.product-card.revealed:nth-child(4) { animation-delay:135ms; }
+@keyframes reveal-in { from { opacity:.68; transform:translateY(9px); } to { opacity:1; transform:none; } }
+
+main { view-transition-name:store-content; }
+::view-transition-old(root),::view-transition-new(root) { animation:none; }
+::view-transition-old(store-content) { animation:page-out 100ms ease-in both; }
+::view-transition-new(store-content) { animation:page-in 220ms ease-out both; }
+@keyframes page-out { to { opacity:0; transform:translateX(-5px); } }
+@keyframes page-in { from { opacity:0; transform:translateX(6px); } }
+@supports (animation-timeline: scroll()) {
+  body::before {
+    inset:-8px 0;
+    animation:wall-depth linear both;
+    animation-timeline:scroll(root);
+  }
+  @keyframes wall-depth { from { transform:translateY(-4px); } to { transform:translateY(4px); } }
 }
 
+@media(max-width:650px) {
+  .slide { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; gap:0; min-height:0; }
+  .slide-copy { grid-row:2; padding:.3rem .25rem .6rem; }
+  .slide-copy h2 { font-size:clamp(2.1rem,9vw,3.6rem); max-width:none; }
+  .slide-copy h2+p { margin:.6rem 0 .85rem; }
+  .slide-art { grid-row:1; height:clamp(10rem,57vw,18rem); }
+  .slide-characters img { height:100%; }
+  .slide-progress { flex-basis:100%; margin:.15rem .25rem; }
+}
+@media(max-width:390px) {
+  .carousel-controls button { min-width:38px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .slide-characters,.card-action,.card-detail { transform:none; }
+  .ticker-track { width:auto; animation:none; }
+  .ticker-track span { white-space:normal; padding-inline:.25rem; }
+  .ticker-track span[aria-hidden] { display:none; }
+  .ticker button { display:none; }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation:none; }
+}

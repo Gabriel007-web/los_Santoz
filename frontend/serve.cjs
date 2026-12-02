@@ -4,7 +4,7 @@ const { stat } = require('node:fs/promises');
 const { resolve, extname, sep } = require('node:path');
 
 const types = new Map([
-  ['.html', 'text/html'], ['.css', 'text/css'], ['.js', 'text/javascript'],
+  ['.html', 'text/html'], ['.css', 'text/css'], ['.js', 'text/javascript'], ['.mjs', 'text/javascript'],
   ['.svg', 'image/svg+xml'], ['.jpg', 'image/jpeg'],
   ['.webp', 'image/webp'], ['.png', 'image/png']
 ]);
