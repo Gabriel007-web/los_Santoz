@@ -1,11 +1,13 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Los Santoz, marca de streetwear fundada por Jeje e Vtt em Aracaju, Sergipe.">
-  <title>Los Santoz</title>
+  <meta name="description" content="LS Multimarcas, marca de streetwear fundada por Jeje e Vtt em Aracaju, Sergipe.">
+  <title>LS Multimarcas</title>
   <link rel="icon" href="assets/graffiti/c.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/home.css">
@@ -14,35 +16,47 @@
 <body class="home" id="topo">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="home-header editorial-wrap">
-    <a class="home-wordmark" href="#topo" data-brand>Los Santoz</a>
+    <a class="brand-lockup" href="#topo" data-brand><span data-brand-part="initials">LS</span> <span data-brand-part="name">Multimarcas</span></a>
     <nav class="home-nav" aria-label="Navegação principal">
-      <a href="#vitrine">Vitrine</a>
-      <a href="#sobre">Sobre</a>
+      <a class="type-ui" href="#vitrine">Vitrine</a>
+      <a class="type-ui" href="#sobre">Sobre</a>
     </nav>
   </header>
   <main id="conteudo" tabindex="-1">
     <section class="cover editorial-wrap" aria-labelledby="home-title">
       <div class="cover-copy">
-        <p class="eyebrow">Streetwear <span aria-hidden="true">/</span> Aracaju, SE</p>
-        <h1 id="home-title" data-brand>Los Santoz</h1>
-        <p class="cover-description">Estilo de rua, do nosso jeito.</p>
-        <a class="editorial-link" href="#vitrine">Explorar a vitrine <span aria-hidden="true">↘</span></a>
+        <p class="type-label">Streetwear <span aria-hidden="true">/</span> Aracaju, SE</p>
+        <h1 id="home-title" data-brand>
+          <span data-brand-part="initials">LS</span>
+          <span class="hero-name" data-brand-part="name">Multi<wbr>marcas</span>
+        </h1>
+        <p class="cover-description">Streetwear em Aracaju por Jeje e Vtt.</p>
+        <a class="editorial-link type-ui" href="#vitrine">Explorar a vitrine <span aria-hidden="true">↘</span></a>
       </div>
       <figure class="cover-portrait">
+        <div class="cover-ghost" aria-hidden="true"><span>LS</span></div>
         <img src="assets/characters/jeje-vtt.png" width="1536" height="1024" fetchpriority="high" alt="Jeje de camiseta preta e óculos brancos ao lado de Vtt, de camiseta creme e calça verde oliva.">
-        <figcaption><span>Jeje &amp; Vtt</span><span>Arte oficial</span></figcaption>
+        <figcaption><span class="type-marker">Jeje &amp; Vtt</span><span class="type-label">Arte oficial</span></figcaption>
       </figure>
     </section>
+
+    <div class="culture-strip type-banner" aria-hidden="true">
+      <div class="culture-track">
+        <span>Streetwear · Skate · Hip-Hop</span><span>· Streetwear · Skate · Hip-Hop</span>
+        <span>· Streetwear · Skate · Hip-Hop</span><span>· Streetwear · Skate · Hip-Hop</span>
+      </div>
+    </div>
 
     <section id="vitrine" class="edition" aria-labelledby="showcase-title">
       <div class="editorial-wrap edition-grid">
         <header class="edition-heading">
-          <p class="eyebrow">O que vestir</p>
+          <span class="section-number" aria-hidden="true">01</span>
+          <p class="type-label">O que vestir</p>
           <h2 id="showcase-title">Vitrine</h2>
           <p>Uma seleção de streetwear em preparação.</p>
         </header>
         <section class="edition-index" aria-labelledby="categories-title">
-          <h3 id="categories-title" class="eyebrow">Categorias previstas</h3>
+          <h3 id="categories-title" class="type-label">Categorias previstas</h3>
           <ul>
             <li>Camisetas</li>
             <li>Calças</li>
@@ -55,21 +69,20 @@
     <section id="sobre" class="editorial-wrap origin" aria-labelledby="about-title">
       <figure class="origin-image">
         <img src="assets/backgrounds/rua.webp" width="1150" height="1600" loading="lazy" alt="Passagem estreita de pedra entre fachadas antigas.">
-        <figcaption>Fotografia de <a href="https://unsplash.com/photos/OoN9JCrF_Og">Faruk Tokluoğlu</a></figcaption>
+        <figcaption class="type-caption">Fotografia de <a href="https://unsplash.com/photos/OoN9JCrF_Og">Faruk Tokluoğlu</a></figcaption>
       </figure>
-      <div>
-        <p class="eyebrow">Sobre a marca</p>
+      <div class="origin-copy">
+        <span class="section-number" aria-hidden="true">02</span>
+        <p class="type-label">Sobre a marca</p>
         <h2 id="about-title">Da rua.<br>De Aracaju.</h2>
-        <p>Jeje e Vtt criaram o Los Santoz em Aracaju, Sergipe, para reunir streetwear e liberdade de expressão.</p>
+        <p>Jeje e Vtt criaram a LS Multimarcas em Aracaju, Sergipe, para reunir streetwear e liberdade de expressão.</p>
       </div>
     </section>
   </main>
   <footer class="home-footer editorial-wrap">
-    <span class="home-wordmark" data-brand>Los Santoz</span>
-    <span>Aracaju, SE</span>
-    <a href="#topo">Voltar ao topo</a>
+    <span class="brand-lockup" data-brand><span data-brand-part="initials">LS</span> <span data-brand-part="name">Multimarcas</span></span>
+    <span class="type-caption">Aracaju, SE</span>
+    <a class="type-ui" href="#topo">Voltar ao topo</a>
   </footer>
 </body>
 </html>
-
-

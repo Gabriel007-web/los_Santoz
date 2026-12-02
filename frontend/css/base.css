@@ -33,3 +33,18 @@ a { color: inherit; }
 
 .type-caption { font-size: var(--type-caption); }
 .type-marker { font: var(--type-marker)/1.1 var(--font-marker); }
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .08rem .4rem;
+  font: 700 var(--type-ui)/1.35 var(--font-ui);
+  letter-spacing: var(--tracking-ui);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.brand-lockup [data-brand-part="initials"] {
+  font: 400 1.85rem/.95 var(--font-display);
+  letter-spacing: -.015em;
+}
