@@ -1,4 +1,4 @@
-﻿const { createServer } = require('node:http');
+const { createServer } = require('node:http');
 const { createReadStream } = require('node:fs');
 const { stat } = require('node:fs/promises');
 const { resolve, extname, sep } = require('node:path');
@@ -6,7 +6,7 @@ const { resolve, extname, sep } = require('node:path');
 const types = new Map([
   ['.html', 'text/html'], ['.css', 'text/css'], ['.js', 'text/javascript'],
   ['.svg', 'image/svg+xml'], ['.jpg', 'image/jpeg'],
-  ['.webp', 'image/webp'], ['.png', 'image/png']
+  ['.webp', 'image/webp'], ['.png', 'image/png'], ['.woff2', 'font/woff2']
 ]);
 
 createServer(async (request, response) => {
@@ -32,4 +32,3 @@ createServer(async (request, response) => {
 }).listen(5600, '127.0.0.1', () => {
   console.log('http://localhost:5600/');
 });
-

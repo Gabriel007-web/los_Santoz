@@ -1,5 +1,6 @@
-﻿html { background: var(--charcoal); color: var(--paper); }
-body { font: var(--text-size)/var(--text-leading) var(--body); }
+html { background: var(--charcoal); color: var(--paper); }
+body { font: var(--type-body)/var(--leading-body) var(--font-body); }
+main p { max-inline-size: var(--measure); }
 a { color: inherit; }
 :focus-visible {
   outline: var(--focus-width) solid var(--paper);
@@ -7,3 +8,28 @@ a { color: inherit; }
   box-shadow: 0 0 0 var(--focus-width) var(--charcoal);
 }
 
+.type-banner {
+  font: var(--type-banner)/var(--leading-banner) var(--font-banner);
+  letter-spacing: var(--tracking-banner);
+  text-transform: uppercase;
+}
+
+.type-label {
+  font: var(--type-label)/var(--leading-label) var(--font-banner);
+  letter-spacing: var(--tracking-banner);
+  text-transform: uppercase;
+}
+
+.type-ui {
+  font: 700 var(--type-ui)/1.35 var(--font-ui);
+  letter-spacing: var(--tracking-ui);
+  text-transform: uppercase;
+}
+
+.type-product {
+  font-family: var(--font-product);
+  font-variant-numeric: tabular-nums;
+}
+
+.type-caption { font-size: var(--type-caption); }
+.type-marker { font: var(--type-marker)/1.1 var(--font-marker); }

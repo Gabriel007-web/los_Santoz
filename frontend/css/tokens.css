@@ -1,4 +1,107 @@
-﻿:root {
+/* Subsets latinos locais e fallbacks com métricas ajustadas. */
+@font-face {
+  font-family: "Anton";
+  src: url("../assets/fonts/anton-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Anton Fallback";
+  src: local("Impact");
+  font-weight: 400;
+  size-adjust: 92.62%;
+  ascent-override: 127.00%;
+  descent-override: 35.53%;
+  line-gap-override: 0.00%;
+}
+
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("../assets/fonts/bebas-neue-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bebas Fallback";
+  src: local("Arial");
+  font-weight: 400;
+  size-adjust: 61.09%;
+  ascent-override: 147.33%;
+  descent-override: 49.11%;
+  line-gap-override: 0.00%;
+}
+
+@font-face {
+  font-family: "Permanent Marker";
+  src: url("../assets/fonts/permanent-marker-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Marker Fallback";
+  src: local("Comic Sans MS Bold");
+  font-weight: 400;
+  size-adjust: 93.73%;
+  ascent-override: 118.36%;
+  descent-override: 33.86%;
+  line-gap-override: 3.23%;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../assets/fonts/montserrat-latin-wght-normal.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial Bold");
+  font-weight: 600 700;
+  size-adjust: 105.45%;
+  ascent-override: 91.80%;
+  descent-override: 23.80%;
+  line-gap-override: 0.00%;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../assets/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Fallback";
+  src: local("Arial Bold");
+  font-weight: 500 700;
+  size-adjust: 100.07%;
+  ascent-override: 98.33%;
+  descent-override: 29.18%;
+  line-gap-override: 0.00%;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  font-weight: 400 700;
+  size-adjust: 106.11%;
+  ascent-override: 91.30%;
+  descent-override: 22.73%;
+  line-gap-override: 0.00%;
+}
+
+:root {
   --charcoal: #171B20;
   --olive-black: #191A14;
   --brown: #30251C;
@@ -9,14 +112,32 @@
   --mustard: #AD8939;
   --cream: #D8C6A3;
   --paper: #f4e8d0;
-  --display: Impact, "Arial Black", system-ui, sans-serif;
-  --body: system-ui, sans-serif;
-  --text-size: 1rem;
-  --text-leading: 1.55;
-  --heading-leading: 1;
-  --wordmark-size: 1.45rem;
-  --title-size: clamp(2.6rem, 9vw, 6rem);
-  --section-size: clamp(1.4rem, 4vw, 2rem);
+  --font-display: Anton, "Anton Fallback", Impact, "Arial Black", sans-serif;
+  --font-banner: "Bebas Neue", "Bebas Fallback", "Arial Narrow", sans-serif;
+  --font-marker: "Permanent Marker", "Marker Fallback", cursive;
+  --font-ui: Montserrat, "Montserrat Fallback", system-ui, sans-serif;
+  --font-product: "Space Grotesk", "Space Fallback", system-ui, sans-serif;
+  --font-body: Inter, "Inter Fallback", system-ui, sans-serif;
+  --type-hero: clamp(4.5rem, 2rem + 10.8vw, 11rem);
+  --type-hero-name: clamp(1.8rem, .9rem + 4.4vw, 5.5rem);
+  --type-h1: clamp(3rem, 1.4rem + 7vw, 8rem);
+  --type-h2: clamp(2.35rem, 1.25rem + 5vw, 6.4rem);
+  --type-h3: clamp(1.6rem, 1.1rem + 2.6vw, 3.5rem);
+  --type-banner: clamp(1.6rem, 1rem + 2.5vw, 3.2rem);
+  --type-label: clamp(.875rem, .83rem + .2vw, 1rem);
+  --type-ui: .8125rem;
+  --type-body: 1rem;
+  --type-caption: .75rem;
+  --type-marker: clamp(1.125rem, 1rem + .55vw, 1.5rem);
+  --leading-display: .91;
+  --leading-banner: 1;
+  --leading-label: 1.25;
+  --leading-body: 1.6;
+  --tracking-display: -.016em;
+  --tracking-banner: .06em;
+  --tracking-ui: .075em;
+  --measure: 65ch;
+  --display: var(--font-display);
   --space-2: .5rem;
   --space-3: .75rem;
   --space-4: 1rem;
@@ -37,5 +158,3 @@
     --motion-standard: 0ms;
   }
 }
-
-
