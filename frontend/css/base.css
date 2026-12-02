@@ -1,4 +1,4 @@
-html { background: var(--charcoal); color: var(--paper); }
+html { background: var(--ink); color: var(--paper); }
 body { font: var(--type-body)/var(--leading-body) var(--font-body); }
 main p { max-inline-size: var(--measure); }
 a { color: inherit; }
@@ -6,7 +6,7 @@ input, select, textarea { font: inherit; }
 :focus-visible {
   outline: var(--focus-width) solid var(--paper);
   outline-offset: var(--focus-width);
-  box-shadow: 0 0 0 var(--focus-width) var(--charcoal);
+  box-shadow: 0 0 0 var(--focus-width) var(--ink);
 }
 
 .type-banner {

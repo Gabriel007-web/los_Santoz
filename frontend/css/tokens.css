@@ -102,24 +102,19 @@
 }
 
 :root {
-  --charcoal: #171B20;
-  --olive-black: #191A14;
-  --brown: #30251C;
-  --petrol: #293D50;
-  --moss: #354524;
-  --olive: #536127;
-  --brick: #793B32;
-  --mustard: #AD8939;
-  --cream: #D8C6A3;
-  --paper: #f4e8d0;
+  --ink: #080808;
+  --red: #d90818;
+  --paper: #f5f5f5;
+  --graphite: #292929;
+  --gray: #a1a1a1;
+  --silver: #c7c7c7;
   --font-display: Anton, "Anton Fallback", Impact, "Arial Black", sans-serif;
   --font-banner: "Bebas Neue", "Bebas Fallback", "Arial Narrow", sans-serif;
   --font-marker: "Permanent Marker", "Marker Fallback", cursive;
   --font-ui: Montserrat, "Montserrat Fallback", system-ui, sans-serif;
   --font-product: "Space Grotesk", "Space Fallback", system-ui, sans-serif;
   --font-body: Inter, "Inter Fallback", system-ui, sans-serif;
-  --type-hero: clamp(4.5rem, 2rem + 10.8vw, 11rem);
-  --type-hero-name: clamp(1.8rem, .9rem + 4.4vw, 5.5rem);
+  --type-hero: clamp(3rem, 1.45rem + 10.3vw, 10.8rem);
   --type-h1: clamp(3rem, 1.4rem + 7vw, 8rem);
   --type-h2: clamp(2.35rem, 1.25rem + 5vw, 6.4rem);
   --type-h3: clamp(1.6rem, 1.1rem + 2.6vw, 3.5rem);

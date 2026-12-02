@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="LS Multimarcas, marca de streetwear fundada por Jeje e Vtt em Aracaju, Sergipe.">
+  <meta name="description" content="LS Multimarcas. Streetwear, cultura de rua e a arte de Jeje e Vtt em Aracaju, Sergipe.">
   <title>LS Multimarcas</title>
-  <link rel="icon" href="assets/graffiti/c.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/editorial/logo-ls-260.webp" type="image/webp">
   <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens.css">
@@ -13,76 +13,202 @@
   <link rel="stylesheet" href="css/home.css">
   <script type="module" src="js/main.js"></script>
 </head>
-<body class="home" id="topo">
+<body id="topo" class="home">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-  <header class="home-header editorial-wrap">
-    <a class="brand-lockup" href="#topo" data-brand><span data-brand-part="initials">LS</span> <span data-brand-part="name">Multimarcas</span></a>
-    <nav class="home-nav" aria-label="Navegação principal">
-      <a class="type-ui" href="#vitrine">Vitrine</a>
-      <a class="type-ui" href="#sobre">Sobre</a>
-    </nav>
-  </header>
-  <main id="conteudo" tabindex="-1">
-    <section class="cover editorial-wrap" aria-labelledby="home-title">
-      <div class="cover-copy">
-        <p class="type-label">Streetwear <span aria-hidden="true">/</span> Aracaju, SE</p>
-        <h1 id="home-title" data-brand>
-          <span data-brand-part="initials">LS</span>
-          <span class="hero-name" data-brand-part="name">Multi<wbr>marcas</span>
-        </h1>
-        <p class="cover-description">Streetwear em Aracaju por Jeje e Vtt.</p>
-        <a class="editorial-link type-ui" href="#vitrine">Explorar a vitrine <span aria-hidden="true">↘</span></a>
-      </div>
-      <figure class="cover-portrait">
-        <div class="cover-ghost" aria-hidden="true"><span>LS</span></div>
-        <img src="assets/characters/jeje-vtt.png" width="1536" height="1024" fetchpriority="high" alt="Jeje de camiseta preta e óculos brancos ao lado de Vtt, de camiseta creme e calça verde oliva.">
-        <figcaption><span class="type-marker">Jeje &amp; Vtt</span><span class="type-label">Arte oficial</span></figcaption>
-      </figure>
-    </section>
-
-    <div class="culture-strip type-banner" aria-hidden="true">
-      <div class="culture-track">
-        <span>Streetwear · Skate · Hip-Hop</span><span>· Streetwear · Skate · Hip-Hop</span>
-        <span>· Streetwear · Skate · Hip-Hop</span><span>· Streetwear · Skate · Hip-Hop</span>
+  <header class="site-bar">
+    <div class="shell bar-inner">
+      <a class="brand-lockup site-brand" href="#topo" data-brand><span data-brand-part="initials">LS</span> <span data-brand-part="name">Multimarcas</span></a>
+      <nav class="wide-nav" aria-label="Navegação principal"><a class="type-ui" href="#colecao">Coleção</a><a class="type-ui" href="#cultura">Cultura</a><a class="type-ui" href="#lookbook">Lookbook</a></nav>
+      <div class="bar-actions">
+        <a class="icon-link" href="#catalogo" data-search-shortcut aria-label="Buscar no catálogo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg></a>
+        <details class="mobile-nav" data-mobile-nav>
+          <summary class="type-ui">Menu</summary>
+          <nav aria-label="Navegação móvel"><a class="type-ui" href="#colecao">Coleção</a><a class="type-ui" href="#cultura">Cultura</a><a class="type-ui" href="#lookbook">Lookbook</a></nav>
+        </details>
       </div>
     </div>
-
-    <section id="vitrine" class="edition" aria-labelledby="showcase-title">
-      <div class="editorial-wrap edition-grid">
-        <header class="edition-heading">
-          <span class="section-number" aria-hidden="true">01</span>
-          <p class="type-label">O que vestir</p>
-          <h2 id="showcase-title">Vitrine</h2>
-          <p>Uma seleção de streetwear em preparação.</p>
-        </header>
-        <section class="edition-index" aria-labelledby="categories-title">
-          <h3 id="categories-title" class="type-label">Categorias previstas</h3>
-          <ul class="type-product">
-            <li>Camisetas</li>
-            <li>Calças</li>
-            <li>Acessórios</li>
-          </ul>
-        </section>
+  </header>
+  <main id="conteudo" tabindex="-1">
+    <section class="hero" data-typo-scene aria-labelledby="home-title">
+      <div class="hero-stage" aria-hidden="true">
+        <picture class="hero-photo">
+          <source media="(max-width: 600px)" srcset="assets/editorial/hero-city-mobile.webp">
+          <img src="assets/editorial/hero-city.webp" width="1200" height="1040" alt="" fetchpriority="high">
+        </picture>
+        <div class="hero-veil"></div>
+        <span class="hero-ghost">LS</span>
+        <svg class="street-ink" viewBox="0 0 240 96" aria-hidden="true">
+          <path d="M9 62 72 36 51 77 125 58 116 31 168 16 199 28 147 53 162 70 223 45M144 76l82-19-12 18"
+            fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M50 74q-5 16-3 20t6-2l4-19Zm112-7q-3 17 1 16t4-9l3-10Z" fill="currentColor"/>
+        </svg>
+        <svg class="street-star" viewBox="0 0 100 100" aria-hidden="true"><path d="m51 5 7 35 34-12-25 25 23 25-34-13-9 29-6-30-34 11 24-23L8 31l33 9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <picture class="sprite hero-jeje" aria-hidden="true">
+          <source media="(max-width: 600px)" srcset="assets/editorial/jeje-frente-mobile.webp">
+          <img src="assets/editorial/jeje-frente-desktop.webp" width="346" height="820" alt="">
+        </picture>
+        <picture class="sprite hero-vtt" aria-hidden="true">
+          <source media="(max-width: 600px)" srcset="assets/editorial/vtt-oculos-mobile.webp">
+          <img src="assets/editorial/vtt-oculos-desktop.webp" width="294" height="820" alt="">
+        </picture>
+        <div class="stage-credit type-label"><span>Jeje</span><span>Vtt</span></div>
+      </div>
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <picture class="hero-brand-art">
+            <img src="assets/editorial/logo-ls-260.webp" srcset="assets/editorial/logo-ls-260.webp 260w, assets/editorial/logo-ls-480.webp 480w" sizes="(max-width: 600px) 104px, 176px" width="260" height="206" alt="Logo LS Multimarcas">
+          </picture>
+          <p class="eyebrow type-label">Aracaju, SE <span aria-hidden="true">/</span> Streetwear</p>
+          <h1 lang="en" id="home-title" aria-label="From the streets"><span class="type-line"><span>From the</span></span> <span class="type-line accent-line"><span>Streets.</span></span></h1>
+          <svg class="marker-underline" viewBox="0 0 198 17" aria-hidden="true">
+            <defs><clipPath id="pen-reveal"><rect x="0" y="0" width="198" height="17"/></clipPath></defs>
+            <path clip-path="url(#pen-reveal)" d="M3 12Q84-2 195 6M21 15Q96 5 169 9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+          <p class="hero-description">Moda e cultura de rua por Jeje e Vtt.</p>
+          <a class="action type-ui" href="#colecao">Explorar coleção <span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="scroll-cue type-label" href="#novidades"><i aria-hidden="true"></i> Continue rolando</a>
       </div>
     </section>
-
-    <section id="sobre" class="editorial-wrap origin" aria-labelledby="about-title">
-      <figure class="origin-image">
-        <img src="assets/backgrounds/rua.webp" width="1150" height="1600" loading="lazy" alt="Passagem estreita de pedra entre fachadas antigas.">
-        <figcaption class="type-caption">Fotografia de <a href="https://unsplash.com/photos/OoN9JCrF_Og">Faruk Tokluoğlu</a></figcaption>
+    <div class="culture-strip type-banner" data-typo-scene aria-hidden="true">
+      <div class="culture-track">
+        <span>Street culture ◆ Skate ◆ Hip-hop ◆ Streetwear ◆</span>
+        <span>Street culture ◆ Skate ◆ Hip-hop ◆ Streetwear ◆</span>
+        <span>Street culture ◆ Skate ◆ Hip-hop ◆ Streetwear ◆</span>
+      </div>
+    </div>
+    <section id="novidades" class="shell block drops" data-typo-scene aria-labelledby="drops-title">
+      <div>
+        <p class="eyebrow type-label"><span aria-hidden="true">01 /</span> Novidades</p>
+        <h2 id="drops-title" class="type-line"><span lang="en">New drops</span></h2>
+      </div>
+      <div class="drops-note">
+        <p>A próxima coleção está em preparação.</p>
+        <a class="text-link type-ui" href="#colecao">Explore as categorias <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section id="colecao" class="shell block categories" data-typo-scene aria-labelledby="category-title">
+      <header class="section-head">
+        <div><p class="eyebrow type-label"><span aria-hidden="true">02 /</span> Coleção</p><h2 id="category-title" class="type-line"><span lang="en">Shop by category</span></h2></div>
+      </header>
+      <ul class="category-grid type-product">
+        <li><a class="category-tile" href="#camisetas" data-category="camisetas">
+          <img src="assets/editorial/hero-city-mobile.webp" width="600" height="630" alt="" loading="lazy" decoding="async">
+          <span class="category-number type-label" aria-hidden="true">01</span>
+          <span class="category-name">Camisetas<span aria-hidden="true">↗</span></span>
+        </a></li>
+        <li><a class="category-tile" href="#calcas" data-category="calcas">
+          <img src="assets/editorial/passagem.webp" width="960" height="680" alt="" loading="lazy" decoding="async">
+          <span class="category-number type-label" aria-hidden="true">02</span>
+          <span class="category-name">Calças<span aria-hidden="true">↗</span></span>
+        </a></li>
+        <li><a class="category-tile" href="#acessorios" data-category="acessorios">
+          <img src="assets/editorial/parede.webp" width="880" height="720" alt="" loading="lazy" decoding="async">
+          <span class="category-number type-label" aria-hidden="true">03</span>
+          <span class="category-name">Acessórios<span aria-hidden="true">↗</span></span>
+        </a></li>
+      </ul>
+    </section>
+    <section class="campaign campaign-pass" data-typo-scene aria-labelledby="pass-title">
+      <div class="campaign-art" aria-hidden="true">
+        <img class="campaign-photo" src="assets/editorial/passagem.webp" width="960" height="680" alt="" loading="lazy" decoding="async">
+        <picture class="sprite campaign-sprite" aria-hidden="true">
+          <source media="(max-width: 600px)" srcset="assets/editorial/jeje-sentado-mobile.webp">
+          <img src="assets/editorial/jeje-sentado-desktop.webp" width="480" height="820" alt="" loading="lazy" decoding="async">
+        </picture>
+        <svg class="street-star" viewBox="0 0 100 100" aria-hidden="true"><path d="m51 5 7 35 34-12-25 25 23 25-34-13-9 29-6-30-34 11 24-23L8 31l33 9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="shell campaign-inner">
+        <div class="campaign-copy">
+          <p class="type-marker">Na pista.</p>
+          <h2 class="type-line" id="pass-title"><span>Do asfalto.</span></h2>
+          <p>Retratos da rua em fotografia e ilustração.</p>
+        </div>
+      </div>
+    </section>
+    <section id="catalogo" class="shell block catalog" data-typo-scene aria-labelledby="catalog-title">
+      <header class="section-head">
+        <div><p class="eyebrow type-label"><span aria-hidden="true">03 /</span> Loja</p><h2 class="type-line" id="catalog-title"><span>Catálogo</span></h2></div>
+        <div class="catalog-search" hidden>
+          <label class="type-ui" for="buscar">Buscar categoria</label>
+          <div class="search-control"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg><input id="buscar" type="search" placeholder="Ex.: camisetas" autocomplete="off" aria-controls="resultados"></div>
+        </div>
+      </header>
+      <p class="catalog-note">As peças da coleção ainda serão publicadas. Explore as categorias ou fale com a LS.</p>
+      <ul id="resultados" class="catalog-list type-product">
+        <li id="camisetas" data-catalog-item><span class="type-label" aria-hidden="true">01</span><strong>Camisetas</strong></li>
+        <li id="calcas" data-catalog-item><span class="type-label" aria-hidden="true">02</span><strong>Calças</strong></li>
+        <li id="acessorios" data-catalog-item><span class="type-label" aria-hidden="true">03</span><strong>Acessórios</strong></li>
+      </ul>
+      <p class="search-feedback" id="busca-status" aria-live="polite"></p>
+    </section>
+    <section id="cultura" class="shell block culture" data-typo-scene aria-labelledby="culture-title">
+      <figure class="culture-photo">
+        <img src="assets/editorial/parede.webp" width="880" height="720" loading="lazy" decoding="async" alt="Passagem de pedra em meio a fachadas antigas">
       </figure>
-      <div class="origin-copy">
-        <span class="section-number" aria-hidden="true">02</span>
-        <p class="type-label">Sobre a marca</p>
-        <h2 id="about-title">Da rua.<br>De Aracaju.</h2>
+      <div class="culture-copy">
+        <p class="eyebrow type-label"><span aria-hidden="true">04 /</span> Nossa identidade</p>
+        <h2 id="culture-title"><span class="type-line"><span>Street</span></span> <span class="type-line"><span>culture.</span></span></h2>
         <p>Jeje e Vtt criaram a LS Multimarcas em Aracaju, Sergipe, para reunir streetwear e liberdade de expressão.</p>
       </div>
     </section>
+    <section id="lookbook" class="shell block lookbook" data-typo-scene aria-labelledby="lookbook-title">
+      <header class="section-head"><div><p class="eyebrow type-label"><span aria-hidden="true">05 /</span> Editorial</p><h2 class="type-line" id="lookbook-title"><span>LS Lookbook</span></h2></div></header>
+      <div class="lookbook-grid">
+        <figure class="look-frame look-a">
+          <img class="look-photo" src="assets/editorial/hero-city.webp" width="1200" height="1040" alt="" loading="lazy" decoding="async">
+          <picture class="sprite look-sprite" aria-hidden="true">
+          <source media="(max-width: 600px)" srcset="assets/editorial/jeje-perfil-mobile.webp">
+          <img src="assets/editorial/jeje-perfil-desktop.webp" width="230" height="820" alt="" loading="lazy" decoding="async">
+        </picture>
+          <figcaption class="type-marker">Jeje</figcaption>
+        </figure>
+        <figure class="look-frame look-b">
+          <img class="look-photo" src="assets/editorial/passagem.webp" width="960" height="680" alt="" loading="lazy" decoding="async">
+          <picture class="sprite look-sprite" aria-hidden="true">
+          <source media="(max-width: 600px)" srcset="assets/editorial/vtt-sentado-mobile.webp">
+          <img src="assets/editorial/vtt-sentado-desktop.webp" width="476" height="820" alt="" loading="lazy" decoding="async">
+        </picture>
+          <figcaption class="type-marker">Vtt</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="campaign campaign-duo" data-typo-scene aria-labelledby="duo-title">
+      <div class="campaign-art" aria-hidden="true">
+        <img class="campaign-photo" src="assets/editorial/hero-city.webp" width="1200" height="1040" alt="" loading="lazy" decoding="async">
+        <picture class="sprite duo-jeje pose-out" aria-hidden="true">
+          <source media="(max-width: 600px)" srcset="assets/editorial/jeje-perfil-mobile.webp">
+          <img src="assets/editorial/jeje-perfil-desktop.webp" width="230" height="820" alt="" loading="lazy" decoding="async">
+        </picture>
+        <picture class="sprite duo-vtt pose-out" aria-hidden="true">
+          <source media="(max-width: 600px)" srcset="assets/editorial/vtt-perfil-mobile.webp">
+          <img src="assets/editorial/vtt-perfil-desktop.webp" width="196" height="820" alt="" loading="lazy" decoding="async">
+        </picture>
+        <picture class="sprite duo-jeje pose-in" aria-hidden="true">
+          <source media="(max-width: 600px)" srcset="assets/editorial/jeje-frente-mobile.webp">
+          <img src="assets/editorial/jeje-frente-desktop.webp" width="346" height="820" alt="" loading="lazy" decoding="async">
+        </picture>
+        <picture class="sprite duo-vtt pose-in" aria-hidden="true">
+          <source media="(max-width: 600px)" srcset="assets/editorial/vtt-frente-mobile.webp">
+          <img src="assets/editorial/vtt-frente-desktop.webp" width="318" height="820" alt="" loading="lazy" decoding="async">
+        </picture>
+        <svg class="street-star" viewBox="0 0 100 100" aria-hidden="true"><path d="m51 5 7 35 34-12-25 25 23 25-34-13-9 29-6-30-34 11 24-23L8 31l33 9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="shell campaign-inner"><div class="campaign-copy"><p class="type-label">LS Multimarcas</p><h2 lang="en" id="duo-title"><span class="type-line"><span>Wear your</span></span> <span class="type-line"><span>identity.</span></span></h2></div></div>
+    </section>
+    <section class="shell block newsletter" aria-labelledby="newsletter-title">
+      <div><h2 id="newsletter-title">Novidades da LS</h2><p>Fale com a loja para receber notícias sobre as próximas coleções.</p></div>
+      <a class="action type-ui" href="https://wa.me/5579996537441?text=Ol%C3%A1!%20Quero%20receber%20as%20novidades%20da%20LS%20Multimarcas.">Quero receber novidades <span aria-hidden="true">↗</span></a>
+    </section>
   </main>
-  <footer class="home-footer editorial-wrap">
-    <span class="brand-lockup" data-brand><span data-brand-part="initials">LS</span> <span data-brand-part="name">Multimarcas</span></span>
-    <span class="type-caption">Aracaju, SE</span>
-    <a class="type-ui" href="#topo">Voltar ao topo</a>
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <a class="brand-lockup site-brand" href="#topo" data-brand><span data-brand-part="initials">LS</span> <span data-brand-part="name">Multimarcas</span></a>
+      <div><h2 class="type-label">Quem vende</h2><p>LS Multimarcas · Aracaju, SE</p><a class="text-link" href="https://wa.me/5579996537441?text=Ol%C3%A1!%20Tenho%20interesse%20nas%20pe%C3%A7as%20da%20LS%20Multimarcas%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.">(79) 99653-7441</a></div>
+      <nav aria-label="Navegação no rodapé"><a class="type-ui" href="#colecao">Coleção</a><a class="type-ui" href="#cultura">Cultura</a><a class="type-ui" href="#lookbook">Lookbook</a></nav>
+      <details class="photo-credits"><summary>Créditos das fotografias</summary><p><a href="https://unsplash.com/photos/GcVqKVE0ymM">netograph .capture</a>, <a href="https://unsplash.com/photos/cP8j0hwW46Q">Tsuyoshi Kozu</a> e <a href="https://unsplash.com/photos/OoN9JCrF_Og">Faruk Tokluoğlu</a>.</p></details>
+    </div>
   </footer>
+  <a class="whatsapp-dock" href="https://wa.me/5579996537441?text=Ol%C3%A1!%20Tenho%20interesse%20nas%20pe%C3%A7as%20da%20LS%20Multimarcas%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." aria-label="Fale com a LS Multimarcas no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18.5 3.5 21l.6-4a8.6 8.6 0 1 1 3.4 3L5 18.5Z"/><path d="M8 11h8m-8 4h5"/></svg></a>
 </body>
 </html>
