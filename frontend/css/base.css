@@ -2,6 +2,7 @@ html { background: var(--charcoal); color: var(--paper); }
 body { font: var(--type-body)/var(--leading-body) var(--font-body); }
 main p { max-inline-size: var(--measure); }
 a { color: inherit; }
+input, select, textarea { font: inherit; }
 :focus-visible {
   outline: var(--focus-width) solid var(--paper);
   outline-offset: var(--focus-width);
