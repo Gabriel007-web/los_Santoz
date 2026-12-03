@@ -15,4 +15,7 @@ export const brand = {
   characters: './assets/store/jeje-vtt.png',
 };
 export const brandSignature = brand.name + ' — ' + brand.slogan;
-export const titleLines = lines => lines.map(line => `<span class="brand-line">${line}</span>`).join(' ');
+export const titleLines = (lines, brush = false) => lines.map((line, index) =>
+  `<span class="brand-line${brush && index === lines.length - 1 ? ' type-brush' : ''}">${line}</span>`
+).join(' ');
+export const brandMark = () => '<img class="brand-mark" src="./assets/brand/ls-multimarcas-monochrome.webp" width="640" height="509" alt="" decoding="async">';

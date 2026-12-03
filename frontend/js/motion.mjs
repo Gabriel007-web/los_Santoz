@@ -1,11 +1,12 @@
-import { brand, titleLines } from './brand.mjs';
+import { brand, brandMark, titleLines } from './brand.mjs';
+import { mountManifesto } from './about.mjs';
 
 export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const slides = [
-  ['Identidade da marca', titleLines(brand.arrival), 'Camisetas que carregam a rua na estampa.', 'Explorar camisetas', '#/catalogo', ['jeje-vtt.png']],
+  ['Identidade da marca', titleLines(brand.arrival, true), 'Camisetas que carregam a rua na estampa.', 'Explorar camisetas', '#/catalogo', ['jeje-vtt.png']],
   ['Novidades', 'NOVO DROP.', 'Novas peças. A mesma essência urbana.', 'Ver novidades', '#/catalogo?availability=ready', ['subsolo.jpg', 'espinho.jpg']],
-  ['Produtos em destaque', 'ESTAMPA COM PRESENÇA.', 'Peças que expressam identidade.', 'Explorar seleção', '#/catalogo', ['concreto.jpg', 'noturna.jpg']],
+  ['Produtos em destaque', titleLines(['ESTAMPA COM', 'PRESENÇA.'], true), 'Peças que expressam identidade.', 'Explorar seleção', '#/catalogo', ['concreto.jpg', 'noturna.jpg']],
   ['Identidade streetwear', brand.secondary, 'Mais que uma camiseta. Uma forma de expressão.', 'Conheça a Los Santoz', '#/sobre', ['espinho-detalhe.jpg', 'subsolo-detalhe.jpg']],
 ];
 
@@ -16,7 +17,7 @@ export function carousel() {
       ${slides.map(([label, title, description, action, href, images], i) => `
         <div class="slide" data-slide role="group" aria-roledescription="slide" aria-label="${i + 1} de ${slides.length} · ${label}" ${i ? 'inert aria-hidden="true"' : 'data-active'}>
           <div class="slide-copy">
-            <p class="kicker">${label}</p><h2>${title}</h2><p>${description}</p>
+            <p class="kicker${i === 0 ? ' slide-brand-label' : ''}">${i === 0 ? brandMark() : ''}${label}</p><h2>${title}</h2><p>${description}</p>
             <a class="button button-primary" href="${href}">${action}</a>
           </div>
           <div class="slide-art ${i ? 'slide-editorial' : 'slide-characters'}">
@@ -44,6 +45,8 @@ export const ticker = () => `<div class="ticker wrap">
 export function mountMotion(main) {
   const cleanup = new AbortController();
   const { signal } = cleanup;
+  const manifesto = main.querySelector('.manifesto');
+  if (manifesto) mountManifesto(manifesto, signal, reducedMotion);
   const hero = main.querySelector('.hero');
   const tickerButton = main.querySelector('[data-ticker-toggle]');
   const reveal = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {

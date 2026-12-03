@@ -6,7 +6,7 @@ const { resolve, extname, sep } = require('node:path');
 const types = new Map([
   ['.html', 'text/html'], ['.css', 'text/css'], ['.js', 'text/javascript'], ['.mjs', 'text/javascript'],
   ['.svg', 'image/svg+xml'], ['.jpg', 'image/jpeg'],
-  ['.webp', 'image/webp'], ['.png', 'image/png']
+  ['.webp', 'image/webp'], ['.png', 'image/png'], ['.woff2', 'font/woff2']
 ]);
 
 createServer(async (request, response) => {

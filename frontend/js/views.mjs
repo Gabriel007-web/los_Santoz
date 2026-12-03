@@ -1,6 +1,6 @@
 import { carousel, ticker } from './motion.mjs';
 import { contactUrl, supportUrl, officialLink } from './support.mjs';
-import { brand, titleLines } from './brand.mjs';
+import { brand, brandMark, titleLines } from './brand.mjs';
 import { products, sizes, available, money } from './catalog.mjs';
 import { shipping } from './cart.mjs';
 
@@ -12,7 +12,7 @@ export const icons = {
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>',
   bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16l1 13H3zM8 9V6a4 4 0 0 1 8 0v3"/></svg>',
 };
-const logo = '<span class="wordmark">LOS SANTOZ<span>.</span></span>';
+const logo = `<span class="brand-lockup">${brandMark()}<span class="wordmark">LOS SANTOZ<span>.</span></span></span>`;
 export function header() {
   return `<header class="site-header">
     <div class="announcement">Frete grátis a partir de R$ 299</div>
@@ -71,7 +71,7 @@ export const home = () => `${carousel()}${ticker()}
   <img src="./assets/store/concreto-detalhe.jpg" alt="Detalhe da tinta creme na malha preta lavada da Concreto" loading="lazy" width="520" height="360">
   <div><h2>${titleLines(brand.future)}</h2><p>Dois amigos de infância. Uma visão compartilhada. Conheça quem está por trás da Los Santoz.</p><a class="text-link" href="#/sobre">Conheça nossa história.</a></div>
 </div></section>
-<p class="wrap home-signature" data-reveal>${titleLines(brand.vision)}</p>`;
+<p class="wrap home-signature" data-reveal>${titleLines(brand.vision, true)}</p>`;
 
 const options = (items, selected) => items.map(([value, label]) => `<option value="${escape(value)}"${selected === value ? ' selected' : ''}>${escape(label)}</option>`).join('');
 export function catalog(filters) {

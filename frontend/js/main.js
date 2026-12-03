@@ -5,7 +5,7 @@ import { mountMotion, reducedMotion } from './motion.mjs';
 import { mountSupport, supportSection } from './support.mjs';
 import { mountQuickSupport } from './quick-support.mjs';
 import { aboutPage } from './about.mjs';
-import { brandSignature } from './brand.mjs';
+import { brandMark, brandSignature } from './brand.mjs';
 import { header, footer, home, catalog, grid, productPage, cartPage, checkoutPage } from './views.mjs';
 
 const main = document.querySelector('main');
@@ -83,7 +83,7 @@ function render({ focus = true, keepScroll = false } = {}) {
     checkout: () => checkoutPage(cart),
     confirmacao: () => receipt ? `<section class="wrap section prose"><p class="kicker">PEDIDO SIMULADO</p><h1>Pedido confirmado.</h1><p>Referência ${receipt.code} · Total ${money(receipt.total)}</p><p>Prazo ilustrativo de 4 a 8 dias úteis.</p><a href="#/catalogo" class="button">Voltar ao catálogo</a></section>` : checkoutPage(cart),
   };
-  const missing = '<section class="wrap section"><h1>Página indisponível.</h1><a class="button" href="#/catalogo">Ver catálogo</a></section>';
+  const missing = `<section class="wrap section route-missing">${brandMark()}<h1>Página indisponível.</h1><a class="button" href="#/catalogo">Ver catálogo</a></section>`;
   main.innerHTML = product ? productPage(product) : info ? `<section class="wrap section prose"><h1>${info.title}.</h1>${info.sections.map(([title, body]) => `<h2>${title}</h2><p>${body}</p>`).join('')}</section>` : Object.hasOwn(views, page) ? views[page]() : missing;
   if (page === 'catalogo') {
     const items = filterProducts(filters);

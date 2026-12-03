@@ -22,7 +22,7 @@
 .slide[data-active] { visibility:visible; z-index:1; }
 .slide-copy { position:relative; z-index:1; padding:1rem .25rem; }
 .slide-copy .kicker { color:var(--muted); text-transform:uppercase; }
-.slide-copy h2 { font-size:clamp(2.4rem,5.8vw,5.6rem); line-height:.98; max-width:11ch; }
+.slide-copy h2 { font-size:var(--type-hero); line-height:1.06; max-width:11ch; }
 .slide-copy h2+p { margin:1rem 0 1.2rem; }
 .slide-art { min-width:0; position:relative; }
 .slide-characters {
@@ -62,7 +62,7 @@
 }
 .carousel-controls button[data-step] { font-size:1.5rem; line-height:1; }
 .slide-dot span { display:block; height:2px; width:1.1rem; margin:auto; background:var(--concrete); transition:background var(--ease); }
-.slide-dot[aria-current] span { background:var(--white); height:3px; }
+.slide-dot[aria-current] span { background:var(--ls-red); height:3px; }
 .play-toggle,.ticker button { font-size:.875rem; padding-inline:.55rem; }
 .slide-progress { flex:1; min-width:5rem; height:2px; margin-left:.5rem; background:var(--graphite); }
 .slide-progress span { display:block; height:100%; background:var(--white); transform-origin:left center; transform:scaleX(0); }
@@ -99,7 +99,7 @@
 .size-list span,input:not([type=radio]),select { transition:background var(--ease), border-color var(--ease); }
 .size-list input:not(:disabled):hover+span { border-color:var(--white); }
 input:not([type=radio]):hover,select:hover { border-color:var(--white); }
-.revealed { animation:reveal-in 420ms ease-out both; }
+.revealed { animation:reveal-in var(--reveal) both; }
 .product-card.revealed:nth-child(2) { animation-delay:45ms; }
 .product-card.revealed:nth-child(3) { animation-delay:90ms; }
 .product-card.revealed:nth-child(4) { animation-delay:135ms; }
@@ -123,7 +123,7 @@ main { view-transition-name:store-content; }
 @media(max-width:650px) {
   .slide { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; gap:0; min-height:0; }
   .slide-copy { grid-row:2; padding:.3rem .25rem .6rem; }
-  .slide-copy h2 { font-size:clamp(2.1rem,9vw,3.6rem); max-width:none; }
+  .slide-copy h2 { font-size:var(--type-hero); max-width:none; }
   .slide-copy h2+p { margin:.6rem 0 .85rem; }
   .slide-art { grid-row:1; height:clamp(10rem,57vw,18rem); }
   .slide-characters img { height:100%; }

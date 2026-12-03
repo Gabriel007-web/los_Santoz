@@ -3,7 +3,7 @@
 .support :is(h1,h2)[tabindex] { scroll-margin-block-start:1.2rem; }
 .support-intro { text-align:center; margin-bottom:clamp(1.4rem,3vw,2rem); }
 .support-intro .kicker { margin-bottom:.55rem; }
-.support-intro h1 { font-size:clamp(1.9rem,5.2vw,3.5rem); }
+.support-intro h1 { font-size:var(--type-page); }
 .support-intro p:last-child { color:var(--muted); margin:.65rem 0 0; }
 .support-topics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; }
 .support-topic {
@@ -23,7 +23,7 @@
 }
 .support-topic:is(:hover,[aria-expanded=true]) { background:var(--charcoal); border-color:var(--concrete); }
 .support-topic > svg { grid-area:icon; width:1.3rem; height:1.3rem; color:var(--muted); }
-.support-topic-title { grid-area:title; font-weight:700; line-height:1.2; }
+.support-topic-title { grid-area:title; font:italic 800 1.05rem/1.2 var(--font-heading); letter-spacing:.025em; }
 .support-topic-description { grid-area:description; color:var(--muted); font-size:.85rem; line-height:1.35; }
 .support-arrow { grid-area:arrow; line-height:0; transition:transform var(--ease); }
 .support-arrow svg { width:1rem; height:1rem; }
@@ -34,7 +34,7 @@
 .support-panel { margin:1.35rem auto 0; max-width:47rem; }
 .support-panel-content { animation:support-in 220ms ease-out; }
 .support-panel-head { display:flex; align-items:center; justify-content:space-between; gap:.65rem; margin-bottom:.3rem; }
-.support-panel h2,.support-direct h2 { font-size:clamp(1.25rem,2.6vw,1.85rem); }
+.support-panel h2,.support-direct h2 { font-size:var(--type-section); }
 .support-link {
   display:inline-block;
   width:fit-content;
