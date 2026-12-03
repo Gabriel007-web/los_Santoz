@@ -14,7 +14,9 @@ export function createCart(initial = restore()) {
     try { localStorage.setItem(key, JSON.stringify(lines)); } catch { /* Session state remains available. */ }
   };
   function set(id, size, quantity) {
-    const limit = byId(id)?.stock[size];
+    const product = byId(id);
+    if (!product || product.demo) return false;
+    const limit = product.stock[size];
     if (!Number.isInteger(limit) || !Number.isInteger(quantity)) return false;
     const next = Math.min(limit, Math.max(0, quantity));
     const index = lines.findIndex(line => line.id === id && line.size === size);

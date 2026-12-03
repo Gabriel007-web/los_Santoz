@@ -1,7 +1,10 @@
 import { carousel, ticker } from './motion.mjs';
 import { contactUrl, supportUrl, officialLink } from './support.mjs';
-import { brand, brandMark, titleLines } from './brand.mjs';
-import { products, sizes, available, money } from './catalog.mjs';
+import { brand, brandMark, brandSignature, titleLines } from './brand.mjs';
+import { favoriteButton, favoriteLink } from './favorites.mjs';
+import { exploreHome } from './explore.mjs';
+import { studioLink, hasStudioPreview } from './studio-data.mjs';
+import { products, homeProducts, productTypes, typeName, sizes, available, catalogSegments, segments, money } from './catalog.mjs';
 import { shipping } from './cart.mjs';
 
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -18,15 +21,21 @@ export function header() {
     <div class="announcement">Frete grátis a partir de R$ 299</div>
     <div class="nav-bar">
       <a href="#/" aria-label="Los Santoz, início">${logo}</a>
-      <nav aria-label="Navegação principal"><a href="#/">Início</a><a href="#/catalogo">Loja</a><a href="#/sobre">Sobre</a></nav>
+      <nav aria-label="Navegação principal"><a href="#/">Início</a><a href="#/catalogo">Loja</a>
+        <details class="explore-menu"><summary>Explore</summary><div><a href="#/lookbook">Lookbook</a><a href="#/style-finder">LS Style Finder</a><a href="#/magazine">LS Magazine</a></div></details>
+        <a href="#/universo">Universo LS</a><a href="#/sobre">Sobre</a></nav>
       <div class="header-tools">
         <button type="button" id="open-search" aria-label="Pesquisar produtos" aria-expanded="false" aria-controls="search-form">${icons.search}</button>
+        ${favoriteLink()}
         <a href="#/carrinho" id="bag-link">${icons.bag}<span id="bag-count">0</span></a>
       </div>
     </div>
     <form id="search-form" class="search-form" role="search" hidden>
-      <label for="search">Pesquisar camisetas</label>
-      <div><input type="search" id="search" name="q" placeholder="Nome, cor ou estampa"><button class="button" type="submit">Buscar</button></div>
+      <h2>ENCONTRE SEU ESTILO.</h2>
+      <label for="search">O que você está procurando?</label>
+      <div class="search-field"><input type="search" id="search" name="q" placeholder="Nome, cor ou estilo" autocomplete="off" maxlength="100"><button class="button" type="submit">Buscar</button></div>
+      <p class="muted search-status" role="status"></p>
+      <div class="search-content"></div>
     </form>
   </header>`;
 }
@@ -53,36 +62,53 @@ export const footer = () => `<footer class="site-footer">
 </footer>`;
 
 export function card(product) {
-  return `<article class="product-card"><a href="${route('produto', product.id)}">
-    <div class="card-image"><img src="${product.image}" alt="Camiseta ${product.name}, ${product.color}" loading="lazy" width="720" height="480"><img class="card-detail" src="${product.image.replace('.jpg', '-detalhe.jpg')}" alt="" loading="lazy" width="520" height="360">${available(product) ? '' : '<span class="stock-tag">Esgotada</span>'}<span class="card-action" aria-hidden="true">Ver camiseta</span></div>
-    <div class="card-meta"><h3>${product.name}</h3><span>${money(product.price)}</span></div><p>${product.color} · Oversized${available(product) ? ' · Em estoque' : ''}</p>
-  </a></article>`;
+  return `<article class="product-card" data-segment="${product.segment}"><a href="${route('produto', product.id)}">
+    <div class="card-image"><img src="${product.image}" alt="${typeName(product)} ${product.name}, ${product.color}" loading="lazy" width="720" height="480">${product.detail ? `<img class="card-detail" src="${product.detail}" alt="" loading="lazy" width="520" height="360">` : ''}${product.demo ? '<span class="stock-tag">Demonstrativa</span>' : available(product) ? '' : '<span class="stock-tag">Esgotada</span>'}<span class="card-action" aria-hidden="true">Ver peça</span></div>
+    <div class="card-meta"><h3>${product.name}</h3>${product.demo ? '' : `<span>${money(product.price)}</span>`}</div><p>${product.color} · ${product.fit}${available(product) ? ' · Em estoque' : ''}</p>
+  </a>${favoriteButton(product)}</article>`;
 }
 export const grid = items => `<div class="product-grid">${items.map(card).join('')}</div>`;
 
 
-export const home = () => `${carousel()}${ticker()}
+export const home = () => {
+  return `${carousel()}${ticker()}
 <section class="wrap section home-selection" aria-labelledby="selection-title">
-  <div class="section-head"><div><p class="kicker">SELEÇÃO LOS SANTOZ</p><h2 id="selection-title">${brand.secondary}</h2></div><a class="text-link" href="#/catalogo">Ver catálogo</a></div>
-  ${grid(products)}
-  <p class="home-essence">${brand.essence}</p>
+  <div class="section-head"><div><p class="kicker">${segments.streetwear.label} · Loja multimarcas</p><h2 id="selection-title">SELEÇÃO LS.</h2></div><a class="button" href="#/catalogo">EXPLORAR CATÁLOGO.</a></div>
+  ${grid(homeProducts)}
 </section>
-<section class="story"><div class="wrap story-inner">
-  <img src="./assets/store/concreto-detalhe.jpg" alt="Detalhe da tinta creme na malha preta lavada da Concreto" loading="lazy" width="520" height="360">
-  <div><h2>${titleLines(brand.future)}</h2><p>Dois amigos de infância. Uma visão compartilhada. Conheça quem está por trás da Los Santoz.</p><a class="text-link" href="#/sobre">Conheça nossa história.</a></div>
-</div></section>
-<p class="wrap home-signature" data-reveal>${titleLines(brand.vision, true)}</p>`;
+${exploreHome()}
+<section class="wrap home-story" data-reveal aria-labelledby="home-story-title">
+  <div><h2 id="home-story-title">DOIS AMIGOS. UMA VISÃO.</h2><p>Da amizade e da identificação com a cultura urbana nasceu a Los Santoz. Um projeto construído por dois amigos de infância que compartilham uma mesma visão.</p></div>
+  <a class="text-link" href="#/sobre">CONHEÇA NOSSA HISTÓRIA. <span aria-hidden="true">→</span></a>
+</section>
+<div class="wrap home-signature" data-reveal><p>${titleLines(brand.vision, true)}</p><p class="kicker">${brandSignature}</p></div>`;
+};
 
 const options = (items, selected) => items.map(([value, label]) => `<option value="${escape(value)}"${selected === value ? ' selected' : ''}>${escape(label)}</option>`).join('');
 export function catalog(filters) {
-  return `<section class="section wrap">
-    <p class="kicker">CURADORIA LOS SANTOZ</p><h1>CAMISETAS.</h1>
-    <form id="filters" class="filters" role="search" aria-label="Filtros de camisetas">
+  const choices = catalogSegments();
+  const unique = field => [...new Set(products.map(item=>item[field]))].map(value=>[value,value]);
+  const extraFilterCount = ['size','color','type','fit','price','availability'].filter(key=>filters[key]).length;
+  return `<section class="section wrap catalog-page">
+    <p class="kicker">CURADORIA LOS SANTOZ</p><h1>CATÁLOGO.</h1>
+    <nav class="catalog-segments" aria-label="Segmentos do catálogo">
+      ${[['','Todos'], ...choices.map(([id,{name}])=>[id,name])].map(([id,label])=>{
+        const params = new URLSearchParams(Object.entries({...filters,segment:id}).filter(([,value])=>value));
+        return `<a class="button" href="#/catalogo${params.size ? '?' + params : ''}"${filters.segment===id ? ' aria-current="page"' : ''}>${label}</a>`;
+      }).join('')}
+    </nav>
+    <form id="filters" class="filters catalog-filters" role="search" aria-label="Filtros do catálogo">
+      <input type="hidden" name="segment" value="${escape(filters.segment)}">
       <label>Pesquisar<input type="search" name="q" value="${escape(filters.q)}" placeholder="Nome, cor ou estampa"></label>
+      <button class="button catalog-filter-toggle" type="button" aria-expanded="false" aria-controls="catalog-extra-filters">Filtros${extraFilterCount ? ' (' + extraFilterCount + ')' : ''}</button>
+      <div class="catalog-extra-filters" id="catalog-extra-filters">
       <label>Tamanho<select name="size">${options([['','Todos'], ...sizes.map(size => [size,size])], filters.size)}</select></label>
-      <label>Cor<select name="color">${options([['','Todas'], ...products.map(({color}) => [color,color])], filters.color)}</select></label>
+      <label>Cor<select name="color">${options([['','Todas'], ...unique('color')], filters.color)}</select></label>
+      <label>Tipo de peça<select name="type">${options([['','Todos'], ...Object.entries(productTypes)], filters.type)}</select></label>
+      <label>Modelagem<select name="fit">${options([['','Todas'], ...unique('fit')], filters.fit)}</select></label>
       <label>Preço<select name="price">${options([['','Qualquer preço'],['15000','Até R$ 150'],['16000','Até R$ 160'],['17000','Até R$ 170']], filters.price)}</select></label>
-      <label>Estoque<select name="availability">${options([['','Todos'],['ready','Disponíveis'],['sold','Esgotadas']], filters.availability)}</select></label>
+      <label>Disponibilidade<select name="availability">${options([['','Todas'],['ready','Disponíveis'],['sold','Esgotadas'],['demo','Demonstrativas']], filters.availability)}</select></label>
+      </div>
       <button class="button" type="submit">Aplicar</button><a href="#/catalogo" class="text-link">Limpar</a>
     </form>
     <p id="result-count" class="muted" role="status"></p><div id="results"></div>
@@ -90,22 +116,24 @@ export function catalog(filters) {
 }
 
 export function productPage(product) {
-  const detail = product.image.replace('.jpg', '-detalhe.jpg');
-  const alt = `Camiseta ${product.name} em ${product.color}`;
+  const detail = product.detail;
+  const alt = `${typeName(product)} ${product.name} em ${product.color}`;
   return `<div class="wrap section">
     <a class="text-link breadcrumb" href="#/catalogo">Catálogo</a>
     <section class="product-layout">
       <div class="gallery">
         <img id="product-photo" class="product-photo" src="${product.image}" alt="${alt}" width="720" height="480">
-        <div class="thumbnails" aria-label="Fotos da camiseta">
+        ${detail ? `<div class="thumbnails" aria-label="Fotos da peça">
           <button type="button" data-photo="${product.image}" data-alt="${alt}" aria-pressed="true"><img src="${product.image}" alt="Ver peça inteira" width="100"></button>
           <button type="button" data-photo="${detail}" data-alt="Detalhe da estampa da ${product.name}" aria-pressed="false"><img src="${detail}" alt="Ver detalhe da estampa" width="100"></button>
-        </div>
+        </div>` : ''}
       </div>
       <div class="product-info">
-        <p class="kicker">${product.color} · OVERSIZED</p><h1>${product.name}.</h1>
-        <p class="product-price">${money(product.price)}</p><p>${product.description}</p>
-        <form id="add-product" data-id="${product.id}">
+        ${favoriteButton(product)}
+        ${hasStudioPreview(product.id) ? `<a class="text-link product-studio-link" href="${studioLink({produto:product.id})}">EXPERIMENTAR NO UNIVERSO LS.</a>` : ''}
+        <p class="kicker">${segments[product.segment].label} · ${product.color} · ${product.fit}</p><h1>${product.name}.</h1>
+        <p class="product-price">${product.demo ? 'Peça demonstrativa' : money(product.price)}</p><p>${product.description}</p>
+        ${product.demo ? '<p class="muted">Imagem conceitual. Preço, estoque, fornecedores e especificações comerciais ainda precisam ser confirmados.</p>' : `<form id="add-product" data-id="${product.id}">
           <fieldset ${available(product) ? '' : 'disabled'}><legend>Tamanho</legend>
           <div class="size-list">${sizes.map(size => `<label><input type="radio" name="size" value="${size}" ${product.stock[size] ? 'required' : 'disabled'}><span>${size}</span></label>`).join('')}</div></fieldset>
           <p id="stock-message" role="status">${available(product) ? 'Selecione um tamanho para consultar o estoque.' : 'Todos os tamanhos estão esgotados.'}</p>
@@ -115,10 +143,10 @@ export function productPage(product) {
           <table><thead><tr><th scope="col">Tamanho</th><th scope="col">Largura</th><th scope="col">Comprimento</th></tr></thead>
           <tbody>${sizes.map((size, index) => `<tr><th scope="row">${size}</th><td>${54 + index * 3}</td><td>${69 + index * 3}</td></tr>`).join('')}</tbody></table>
         </details>
-        <details><summary>Composição e cuidados</summary><p>Algodão 100%, 240 g/m². Lave do avesso em água fria e seque à sombra.</p></details>
+        <details><summary>Composição e cuidados</summary><p>Algodão 100%, 240 g/m². Lave do avesso em água fria e seque à sombra.</p></details>`}
       </div>
     </section>
-    <section class="related"><div class="section-head"><h2>Veja também.</h2></div>${grid(products.filter(item => item.id !== product.id))}</section>
+    <section class="related"><div class="section-head"><h2>Veja também.</h2></div>${grid(products.filter(item => item.id !== product.id && item.segment === product.segment).slice(0,4))}</section>
   </div>`;
 }
 

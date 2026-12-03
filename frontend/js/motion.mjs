@@ -36,9 +36,11 @@ export function carousel() {
   </section>`;
 }
 
-const tickerCopy = `${brand.roots.join(' ')} — Los Santoz — Streetwear — ${brand.secondary}`.toLocaleUpperCase('pt-BR');
+const tickerPhrases = [brand.roots.join(' '),brand.essence,brand.origin,brand.slogan];
+const tickerCopy = tickerPhrases.join(' — ').toLocaleUpperCase('pt-BR');
 export const ticker = () => `<div class="ticker wrap">
   <div class="ticker-window"><div class="ticker-track"><span>${tickerCopy}</span><span aria-hidden="true">${tickerCopy}</span><span aria-hidden="true">${tickerCopy}</span></div></div>
+  <ul class="ticker-static" aria-label="Frases da Los Santoz">${tickerPhrases.map(phrase=>`<li>${phrase}</li>`).join('')}</ul>
   <button type="button" data-ticker-toggle aria-label="Pausar a faixa de texto">Pausar</button>
 </div>`;
 
