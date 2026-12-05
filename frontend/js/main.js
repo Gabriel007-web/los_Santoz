@@ -155,11 +155,18 @@ main.addEventListener('submit', event => {
     const url = catalogUrl(form);
     if (location.hash !== url) location.hash = url;
   }
-  if (form.id === 'add-product' || form.dataset.addFavorite || form.dataset.studioCart) {
+  if (form.id === 'add-product' || form.dataset.addFavorite || form.dataset.studioCart || form.dataset.addRecommendation) {
     const size = new FormData(form).get('size');
-    const id = form.dataset.id || form.dataset.addFavorite || form.dataset.studioCart;
+    const id = form.dataset.id || form.dataset.addFavorite || form.dataset.studioCart || form.dataset.addRecommendation;
     if (!byId(id)?.stock[size]) { notify('Este tamanho está indisponível.'); return; }
-    notify(cart.set(id, size, cart.quantity(id, size) + 1) ? 'Camiseta adicionada ao carrinho.' : 'O carrinho já contém o estoque desse tamanho.');
+    const current=cart.quantity(id,size);
+    if(current>=byId(id).stock[size]) { notify('O carrinho já contém o estoque desse tamanho.'); return; }
+    cart.set(id, size, current + 1);
+    if(form.dataset.addRecommendation){
+      render({focus:false,keepScroll:true});
+      main.querySelector('[data-cart-size][data-id="'+id+'"][data-size="'+size+'"]')?.focus({preventScroll:true});
+    }
+    notify('Camiseta adicionada ao carrinho.');
     updateBag();
   }
   if (form.id === 'checkout' && cart.count()) {
@@ -170,6 +177,20 @@ main.addEventListener('submit', event => {
   }
 });
 main.addEventListener('change', event => {
+  const picker=event.target.closest('[data-cart-size]');
+  if(picker){
+    const {id,size}=picker.dataset;
+    const next=picker.value;
+    if(!cart.changeSize(id,size,next)){
+      picker.value=size;
+      notify('Não há unidades suficientes para este tamanho.');
+      return;
+    }
+    render({focus:false,keepScroll:true});
+    main.querySelector('[data-cart-size][data-id="'+id+'"][data-size="'+next+'"]')?.focus({preventScroll:true});
+    notify('Tamanho atualizado.');
+    return;
+  }
   if (event.target.name === 'size' && event.target.form?.id === 'add-product') {
     const { stock } = byId(event.target.form.dataset.id);
     const count = stock[event.target.value];
@@ -177,6 +198,11 @@ main.addEventListener('change', event => {
   }
 });
 main.addEventListener('click', event => {
+  const recommendationControl=event.target.closest('[data-cart-scroll]');
+  if(recommendationControl){
+    const list=main.querySelector('.cart-suggestions');
+    list.scrollBy({left:Number(recommendationControl.dataset.cartScroll)*list.clientWidth*.8,behavior:reducedMotion.matches?'auto':'smooth'});
+  }
   const favorite = event.target.closest('[data-favorite]');
   if (favorite) {
     const added = favorites.toggle(favorite.dataset.favorite);

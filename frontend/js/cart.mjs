@@ -28,8 +28,24 @@ export function createCart(initial = restore()) {
     return next === quantity;
   }
   initial.forEach(line => { if (line) set(line.id, line.size, line.quantity); });
+  function changeSize(id, from, to) {
+    const source=lines.find(line=>line.id===id && line.size===from);
+    if(!source)return false;
+    if(from===to)return true;
+    const target=lines.find(line=>line.id===id && line.size===to);
+    const quantity=source.quantity+(target?.quantity ?? 0);
+    const limit=byId(id)?.stock[to];
+    if(!Number.isInteger(limit)||quantity>limit)return false;
+    if(target){
+      target.quantity=quantity;
+      lines=lines.filter(line=>line!==source);
+    }else source.size=to;
+    save();
+    return true;
+  }
   return {
     set,
+    changeSize,
     quantity: (id, size) => lines.find(line => line.id === id && line.size === size)?.quantity ?? 0,
     items: () => lines.map(line => ({ ...line, product: byId(line.id) })),
     count: () => lines.reduce((sum, line) => sum + line.quantity, 0),

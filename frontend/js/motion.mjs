@@ -1,5 +1,7 @@
 import { brand, brandMark, titleLines } from './brand.mjs';
 import { mountManifesto } from './about.mjs';
+import { movingMessages } from './campaigns.mjs';
+import { mountHeroDust } from './hero-dust.mjs';
 
 export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -12,6 +14,7 @@ const slides = [
 
 export function carousel() {
   return `<section class="hero wrap" aria-label="Destaques da Los Santoz" aria-roledescription="carrossel">
+    <canvas class="hero-dust" aria-hidden="true"></canvas>
     <h1 class="visually-hidden">Los Santoz</h1>
     <div class="slide-stage">
       ${slides.map(([label, title, description, action, href, images], i) => `
@@ -36,13 +39,13 @@ export function carousel() {
   </section>`;
 }
 
-const tickerPhrases = [brand.roots.join(' '),brand.essence,brand.origin,brand.slogan];
-const tickerCopy = tickerPhrases.join(' — ').toLocaleUpperCase('pt-BR');
-export const ticker = () => `<div class="ticker wrap">
+const tickerPhrases = movingMessages.filter(message=>message.enabled).map(message=>message.text);
+const tickerCopy = tickerPhrases.join('   ✦   ').toLocaleUpperCase('pt-BR');
+export const ticker = () => tickerPhrases.length ? `<div class="ticker">
   <div class="ticker-window"><div class="ticker-track"><span>${tickerCopy}</span><span aria-hidden="true">${tickerCopy}</span><span aria-hidden="true">${tickerCopy}</span></div></div>
   <ul class="ticker-static" aria-label="Frases da Los Santoz">${tickerPhrases.map(phrase=>`<li>${phrase}</li>`).join('')}</ul>
   <button type="button" data-ticker-toggle aria-label="Pausar a faixa de texto">Pausar</button>
-</div>`;
+</div>` : '';
 
 export function mountMotion(main) {
   const cleanup = new AbortController();
@@ -58,7 +61,10 @@ export function mountMotion(main) {
     });
   }, { threshold: 0.12 }) : null;
   main.querySelectorAll('.section-head, .product-card, .story-inner, .support-topic, [data-reveal]').forEach(el => reveal?.observe(el));
-  if (hero) mountCarousel(hero, signal);
+  if (hero) {
+    mountCarousel(hero, signal);
+    mountHeroDust(hero, signal, reducedMotion);
+  }
   if (tickerButton) {
     const toggleTicker = paused => {
       tickerButton.closest('.ticker').classList.toggle('ticker-paused', paused);
@@ -123,10 +129,18 @@ function mountCarousel(hero, signal) {
     animations.forEach(animation => animation.cancel());
     animations = [];
     if (!reducedMotion.matches) {
-      const timing = {duration:340, easing:'cubic-bezier(.2,.65,.28,1)'};
+      const timing = {duration:360, easing:'cubic-bezier(.2,.65,.28,1)'};
       animations = [
-        previous.animate([{opacity:1, visibility:'visible'}, {opacity:0, visibility:'visible', transform:`translateX(${-direction * 24}px)`}], timing),
-        incoming.animate([{opacity:0, transform:`translateX(${direction * 24}px)`}, {opacity:1, transform:'none'}], timing),
+        previous.animate([
+          {opacity:1,visibility:'visible'},
+          {opacity:0,visibility:'visible',transform:`translateX(${-direction*12}px)`,offset:.44},
+          {opacity:0,visibility:'hidden'},
+        ], timing),
+        incoming.animate([
+          {opacity:0,transform:`translateX(${direction*12}px)`},
+          {opacity:0,transform:`translateX(${direction*12}px)`,offset:.43},
+          {opacity:1,transform:'none'},
+        ], timing),
       ];
     }
     index = next;

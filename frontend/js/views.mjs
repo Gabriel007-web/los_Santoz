@@ -6,6 +6,7 @@ import { exploreHome } from './explore.mjs';
 import { studioLink, hasStudioPreview } from './studio-data.mjs';
 import { products, homeProducts, productTypes, typeName, sizes, available, catalogSegments, segments, money } from './catalog.mjs';
 import { shipping } from './cart.mjs';
+import { kitsSection } from './campaigns.mjs';
 
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
@@ -18,7 +19,6 @@ export const icons = {
 const logo = `<span class="brand-lockup">${brandMark()}<span class="wordmark">LOS SANTOZ<span>.</span></span></span>`;
 export function header() {
   return `<header class="site-header">
-    <div class="announcement">Frete grátis a partir de R$ 299</div>
     <div class="nav-bar">
       <a href="#/" aria-label="Los Santoz, início">${logo}</a>
       <nav aria-label="Navegação principal"><a href="#/">Início</a><a href="#/catalogo">Loja</a>
@@ -76,6 +76,7 @@ export const home = () => {
   <div class="section-head"><div><p class="kicker">${segments.streetwear.label} · Loja multimarcas</p><h2 id="selection-title">SELEÇÃO LS.</h2></div><a class="button" href="#/catalogo">EXPLORAR CATÁLOGO.</a></div>
   ${grid(homeProducts)}
 </section>
+${kitsSection()}
 ${exploreHome()}
 <section class="wrap home-story" data-reveal aria-labelledby="home-story-title">
   <div><h2 id="home-story-title">DOIS AMIGOS. UMA VISÃO.</h2><p>Da amizade e da identificação com a cultura urbana nasceu a Los Santoz. Um projeto construído por dois amigos de infância que compartilham uma mesma visão.</p></div>
@@ -154,22 +155,44 @@ function summary(cart, checkout) {
   const subtotal = cart.subtotal();
   const freight = shipping(subtotal);
   return `<aside class="summary"><h2>Resumo</h2>
-    <dl class="totals"><div><dt>Subtotal</dt><dd>${money(subtotal)}</dd></div><div><dt>Frete simulado</dt><dd>${freight ? money(freight) : 'Grátis'}</dd></div><div class="total"><dt>Total</dt><dd>${money(subtotal + freight)}</dd></div></dl>
+    <dl class="totals"><div><dt>Subtotal</dt><dd>${money(subtotal)}</dd></div><div><dt>Frete simulado</dt><dd>${money(freight)}</dd></div><div class="total"><dt>Total simulado</dt><dd>${money(subtotal + freight)}</dd></div></dl>
     ${checkout ? '' : '<a class="button button-primary" href="#/checkout">Ir para o checkout</a>'}
   </aside>`;
 }
 
+function cartRecommendations(cart) {
+  const selected=cart.items().map(item=>item.product);
+  const affinity=(a,b)=>3*(a.segment===b.segment)+2*(a.fit===b.fit)+(a.color===b.color)+(a.type===b.type);
+  const suggestions=products.filter(product=>!selected.includes(product))
+    .map(product=>({product,score:Math.max(0,...selected.map(item=>affinity(product,item)))+4*available(product)}))
+    .sort((a,b)=>b.score-a.score).slice(0,6);
+  if(!suggestions.length)return '';
+  return `<section class="cart-recommendations" aria-labelledby="cart-recommendations-title">
+    <div class="section-head"><h2 id="cart-recommendations-title">APROVEITE E COMBINE.</h2>
+    <div class="cart-scroll-controls"><button class="button" type="button" data-cart-scroll="-1" aria-label="Recomendações anteriores">←</button>
+    <button class="button" type="button" data-cart-scroll="1" aria-label="Próximas recomendações">→</button></div></div>
+    <ul class="cart-suggestions" tabindex="0" aria-label="Peças relacionadas">${suggestions.map(({product})=>`<li>
+      <a href="${route('produto',product.id)}"><img src="${product.image}" width="720" height="480" alt="" loading="lazy"><strong>${product.name}</strong></a>
+      <p>${product.demo?'Demonstrativa':money(product.price)}${!product.demo&&!available(product)?' · Esgotada':''}</p>
+      ${available(product)?`<form data-add-recommendation="${product.id}">
+        <label>Tamanho <span class="visually-hidden">de ${product.name}</span><select name="size" required><option value="">Escolha</option>${options(sizes.filter(size=>product.stock[size]).map(size=>[size,size]),'')}</select></label>
+        <button class="button">Adicionar</button>
+      </form>`:''}
+    </li>`).join('')}</ul></section>`;
+}
+
 export function cartPage(cart) {
   return `<section class="wrap section"><h1>Carrinho.</h1>
-    ${cart.count() ? `<div class="purchase-layout"><ul class="cart-list">${cart.items().map(({product, size, quantity}) => {
+    ${cart.count() ? `<div class="purchase-layout cart-page-layout"><div><ul class="cart-list">${cart.items().map(({product, size, quantity}) => {
       const label = product.name + ', tamanho ' + size;
       const item = `data-id="${product.id}" data-size="${size}"`;
       return `<li><a href="${route('produto',product.id)}"><img src="${product.image}" alt="${product.name}" width="112"></a>
-        <div><h2><a href="${route('produto',product.id)}">${product.name}</a></h2><p>${product.color} · ${size}</p>
+        <div><h2><a href="${route('produto',product.id)}">${product.name}</a></h2><p>${product.color} · ${money(product.price)} por peça</p>
+          <label class="cart-size">Tamanho <span class="visually-hidden">de ${label}</span><select ${item} data-cart-size>${options(sizes.filter(value=>value===size||product.stock[value]>=quantity+cart.quantity(product.id,value)).map(value=>[value,value]),size)}</select></label>
           <div class="quantity"><button type="button" ${item} data-qty="${quantity - 1}" aria-label="Diminuir quantidade de ${label}" ${quantity === 1 ? 'disabled' : ''}>−</button><span aria-label="Quantidade">${quantity}</span><button type="button" ${item} data-qty="${quantity + 1}" aria-label="Aumentar quantidade de ${label}" ${quantity >= product.stock[size] ? 'disabled' : ''}>+</button></div>
           <button type="button" class="text-link remove" ${item} data-qty="0" aria-label="Remover ${label}">Remover</button>
         </div><strong>${money(product.price * quantity)}</strong></li>`;
-    }).join('')}</ul>${summary(cart, false)}</div>` : '<p>Seu carrinho está vazio.</p><a class="button" href="#/catalogo">Explorar camisetas</a>'}
+    }).join('')}</ul>${cartRecommendations(cart)}</div>${summary(cart, false)}</div>` : '<p>Seu carrinho está vazio.</p><a class="button" href="#/catalogo">Explorar camisetas</a>'}
   </section>`;
 }
 

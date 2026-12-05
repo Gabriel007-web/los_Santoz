@@ -9,6 +9,8 @@
   clip-path:inset(50%);
   white-space:nowrap;
 }
+.hero { position:relative; isolation:isolate; background:radial-gradient(ellipse at 72% 50%,#756f661a,transparent 69%),radial-gradient(ellipse at 12% 84%,#75121918,transparent 51%); }
+.hero-dust { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:-1; }
 .slide-stage { display:grid; overflow:clip; touch-action:pan-y; }
 .slide {
   grid-area:1 / 1;
@@ -66,12 +68,12 @@
 .play-toggle,.ticker button { font-size:.875rem; padding-inline:.55rem; }
 .slide-progress { flex:1; min-width:5rem; height:2px; margin-left:.5rem; background:var(--graphite); }
 .slide-progress span { display:block; height:100%; background:var(--white); transform-origin:left center; transform:scaleX(0); }
-.ticker { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.6rem; padding-block:.6rem; }
+.ticker { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.6rem; padding:.45rem var(--gutter); background:#64121a; color:var(--white); }
 .ticker-window { min-width:0; overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent); }
 .ticker-track { display:flex; width:max-content; animation:ticker-scroll 42s linear infinite; }
 .ticker-static { display:none; }
-.ticker-track span { padding-inline:1.1rem; white-space:nowrap; color:var(--muted); font-size:.8125rem; font-weight:700; letter-spacing:.12em; }
-.ticker-paused .ticker-track,.ticker:hover .ticker-track,.ticker:focus-within .ticker-track { animation-play-state:paused; }
+.ticker-track span { padding-inline:1.1rem; white-space:nowrap; color:inherit; font-size:.8125rem; font-weight:700; letter-spacing:.12em; }
+.ticker-paused .ticker-track,.ticker-window:hover .ticker-track { animation-play-state:paused; }
 @keyframes ticker-scroll { to { transform:translateX(-33.333333%); } }
 
 .card-detail {
@@ -136,7 +138,7 @@ main { view-transition-name:store-content; }
 @media(prefers-reduced-motion:reduce) {
   .ticker:has(.ticker-static) { grid-template-columns:minmax(0,1fr); }
   .ticker-window:has(+ .ticker-static) { display:none; }
-  .ticker-static { display:flex; flex-wrap:wrap; gap:.25rem .8rem; padding:0; margin:0; list-style:none; font-size:var(--type-caption); color:var(--muted); }
+  .ticker-static { display:flex; flex-wrap:wrap; gap:.25rem .8rem; padding:0; margin:0; list-style:none; font-size:var(--type-caption); color:inherit; }
   .slide-characters,.card-action,.card-detail { transform:none; }
   .ticker-track { width:auto; animation:none; }
   .ticker-track span { white-space:normal; padding-inline:.25rem; }

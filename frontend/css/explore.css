@@ -179,3 +179,9 @@
   .favorite-toggle:is(:hover,:focus-visible,:active),.studio-article-card a:is(:hover,:focus-visible){transform:none}
   .home-editorial-link:is(:hover,:focus-visible) span,.home-story a:is(:hover,:focus-visible) span { transform:none; }
 }
+.ls-kit-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-title); }
+.ls-kit-grid article { padding:clamp(.65rem,2.5vw,1.5rem); border:1px solid var(--line); background:linear-gradient(145deg,#292929,#141414); transition:transform var(--ease),box-shadow var(--ease); }
+.ls-kit-grid article:hover { transform:translateY(-2px); box-shadow:0 5px 20px #b91c241c; }
+.ls-kits > p { margin-block:var(--space-title); }
+.ls-kit-grid p { margin:.35rem 0 0; }
+@media(max-width:420px){ .ls-kit-grid { grid-template-columns:1fr; } }
