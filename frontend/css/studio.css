@@ -25,6 +25,9 @@
 .fitting-shirt img { width:100%; height:auto; aspect-ratio:3/2; object-fit:contain; }
 .fitting-shirt span { font:italic 800 var(--type-product)/1.2 var(--font-heading); }
 .fitting-shirt small { color:var(--muted); font-size:var(--type-caption); overflow-wrap:anywhere; }
+.fitting-shirt svg { width:100%; height:auto; aspect-ratio:3/2; }
+.fitting-summary-shoe { margin-block:var(--space-title); }
+.fitting-summary-shoe p { margin:.25rem 0; }
 .fitting-shirt .fitting-selected-label { color:var(--white); font-weight:700; }
 .fitting-stage {
  position:relative; display:grid; place-items:end center; isolation:isolate;

@@ -31,7 +31,7 @@ export const exploreHome = () => `<section class="wrap home-editorial" aria-labe
     </article>
     <article data-reveal>
       <div class="home-editorial-media home-editorial-models">
-        ${Object.values(people).map(person=>{const pose=person.poses[0];return `<img src="${pose.path}" alt="${person.name}" width="${pose.width}" height="${pose.height}" loading="lazy" decoding="async">`;}).join('')}
+        ${Object.entries(people).map(([id,person])=>{const pose=person.poses[0];return `<a href="${studioLink({modelo:id})}" aria-label="Montar um look com ${person.name}"><img src="${pose.path}" alt="" width="${pose.width}" height="${pose.height}" loading="lazy" decoding="async"><span>${person.name}</span></a>`;}).join('')}
       </div>
       <h3>UNIVERSO LS.</h3><p class="home-editorial-lead">Sua identidade. Suas escolhas.</p>
       <p>Combine peças, experimente diferentes estilos e crie seu próprio look.</p>

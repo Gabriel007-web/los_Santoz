@@ -1,6 +1,7 @@
-import { products, byId, available, sizes, money, catalogSegments, productTypes, filterProducts } from './catalog.mjs';
+import { products, byId, available, sizes, money, catalogSegments, productTypes, filterProducts, normalizeSearch } from './catalog.mjs';
 import { escape } from './views.mjs';
 import { characters, posesFor, resolveFrames, presets, normalizeLook, readLooks, writeLooks } from './studio-data.mjs';
+import { sneakers, sneakerById, sneakerThumbnail } from './studio-sneakers.mjs';
 
 const catalogLink = product => '#/produto/' + product.id;
 const stockLabel = product => product.demo ? 'Demonstrativa' : available(product) ? 'Em estoque' : 'Esgotada';
@@ -45,27 +46,33 @@ export function studioPage() {
 }
 
 function modelControls(look) {
-  const models=look.character==='ambos' ? ['jeje','vtt','ambos'] : ['jeje','vtt'];
+  const models=Object.keys(characters).filter(id=>id!=='ambos' || look.character==='ambos');
   const options=posesFor(look.character);
   return `<div><label for="fitting-character">Modelo</label><select id="fitting-character">${models.map(id=>option(id,characters[id],look.character)).join('')}</select></div>
     <div><label for="fitting-pose">Pose</label><select id="fitting-pose">${options.map(({key,label})=>option(key,label+(look.clothes.camiseta && !resolveFrames(look.character,key,look.clothes).every(frame=>frame.fitted)?' · sem arte da peça':''),look.pose)).join('')}</select></div>
     `;
 }
 
-function controls(filter, segment, type, color, q) {
+function controls(filter, segment, type, color, q, fit) {
+  const shoes=type==='tenis';
   return `<div class="fitting-wardrobe-heading">
     <div class="fitting-search"><label for="fitting-search">Pesquisar peças</label><input type="search" id="fitting-search" value="${escape(q)}" placeholder="Nome, cor ou estilo"></div>
-    <div><label for="fitting-segment">Segmento</label><select id="fitting-segment">${option('','Todos',segment)}${catalogSegments().map(([id,item])=>option(id,item.name,segment)).join('')}</select></div>
-    <div><label for="fitting-type">Tipo</label><select id="fitting-type">${option('','Todos',type)}${Object.entries(productTypes).map(([id,label])=>option(id,label,type)).join('')}</select></div>
-    <div><label for="fitting-color">Cor</label><select id="fitting-color">${option('','Todas',color)}${[...new Set(products.map(product=>product.color))].map(value=>option(value,value,color)).join('')}</select></div>
-    <div><label for="fitting-filter">Disponibilidade</label><select id="fitting-filter">${option('all','Todas',filter)}${option('available','Em estoque',filter)}</select></div></div>
+    <div><label for="fitting-type">Tipo</label><select id="fitting-type">${option('','Todos',type)}${[...Object.entries(productTypes),['tenis','Tênis']].map(([id,label])=>option(id,label,type)).join('')}</select></div>
+    ${shoes?'':`<div><label for="fitting-segment">Segmento</label><select id="fitting-segment">${option('','Todos',segment)}${catalogSegments().map(([id,item])=>option(id,item.name,segment)).join('')}</select></div>`}
+    <div><label for="fitting-color">Cor</label><select id="fitting-color">${option('','Todas',color)}${[...new Set((shoes?sneakers:products).map(product=>product.color))].map(value=>option(value,value,color)).join('')}</select></div>
+    ${shoes?'':`<div><label for="fitting-fit">Modelagem</label><select id="fitting-fit">${option('','Todas',fit)}${[...new Set(products.map(product=>product.fit))].map(value=>option(value,value,fit)).join('')}</select></div>`}
+    ${shoes?'':`<div><label for="fitting-filter">Disponibilidade</label><select id="fitting-filter">${option('all','Todas',filter)}${option('available','Em estoque',filter)}</select></div>`}</div>
     <div data-studio-list></div>`;
 }
-function wardrobeItems(look, visible, equipped) {
-  return visible.length ? `<div class="fitting-shirts" tabindex="0" role="region" aria-label="Peças do guarda-roupa">
+function wardrobeItems(look, visible, shoes, displayed) {
+  return visible.length || shoes.length ? `<div class="fitting-shirts" tabindex="0" role="region" aria-label="Peças do guarda-roupa">
       ${visible.map(product=>`<button class="fitting-shirt" type="button" data-shirt="${product.id}" aria-pressed="${look.clothes.camiseta===product.id}">
         <img src="${product.image}" width="720" height="480" alt="" loading="lazy"><span>${product.name}</span><small>${stockLabel(product)}</small>
-        ${look.clothes.camiseta===product.id ? `<small class="fitting-selected-label">${equipped?'Equipado':'Na composição'}</small>` : ''}
+        ${look.clothes.camiseta===product.id ? `<small class="fitting-selected-label">${displayed?.frames.every(frame=>frame.fitted)?'Equipado':'Na composição'}</small>` : ''}
+      </button>`).join('')}
+      ${shoes.map(shoe=>`<button class="fitting-shirt" type="button" data-sneaker="${shoe.id}" aria-pressed="${look.clothes.tenis===shoe.id}">
+        ${sneakerThumbnail(shoe)}<span>${shoe.name}</span><small>Demonstrativo · ${shoe.color}</small>
+        ${look.clothes.tenis===shoe.id ? `<small data-sneaker-badge>${displayed?.frames.every(frame=>frame.shoeFitted)?'Equipado':'Na composição'}</small>` : ''}
       </button>`).join('')}
     </div>` : '<p class="muted fitting-empty" role="status">Nenhuma peça corresponde aos filtros.</p>';
 }
@@ -78,11 +85,14 @@ function stage(frames, label) {
   </figure>`;
 }
 
-function summary(shirt, editing, size, label) {
+function summary(shirt, shoe, editing, size, label) {
   return `<p class="muted fitting-summary-model">${label}</p>${shirt ? `<div class="fitting-item"><img src="${shirt.image}" width="720" height="480" alt="">
       <div><a class="text-link" href="${catalogLink(shirt)}">${shirt.name}</a><p>${shirt.demo ? 'Demonstrativa · Preço e estoque a confirmar' : money(shirt.price)+' · '+stockLabel(shirt)}</p></div></div>`
-    : '<p class="muted">Nenhuma peça do catálogo na composição.</p>'}
-    <p class="muted fitting-original-note">Composição artística, sem previsão de tamanho ou caimento. Calça, tênis e acessórios da ficha são referências visuais.</p>
+    : '<p class="muted">Roupa superior original.</p>'}
+    ${shirt?'<button type="button" class="text-link fitting-reset" data-studio-remove="camiseta">Remover roupa superior</button>':''}
+    <div class="fitting-summary-shoe"><strong>Tênis</strong><p>${shoe?shoe.name+' · Demonstrativo':'Calçado original'}</p>
+    ${shoe?'<button type="button" class="text-link fitting-reset" data-studio-remove="tenis">Restaurar calçado</button>':''}</div>
+    <p class="muted fitting-original-note">Composição artística, sem previsão de tamanho ou caimento. As peças inferiores, os tênis e os acessórios da ficha são referências visuais.</p>
     ${shirt && available(shirt) ? `<div class="fitting-total"><span>Total das peças em estoque</span><strong>${money(shirt.price)}</strong></div>` : ''}
     ${shirt && available(shirt) ? `<form class="fitting-cart" data-studio-cart="${shirt.id}">
       <label for="fitting-size">Tamanho</label><select id="fitting-size" name="size" required>${option('','Selecione',size)}${sizes.filter(item=>shirt.stock[item]).map(item=>option(item,item,size)).join('')}</select>
@@ -93,14 +103,14 @@ function summary(shirt, editing, size, label) {
       ${editing ? '<button class="button" type="button" data-studio-new>Novo look</button>' : ''}
     </form>
     <div class="fitting-secondary-actions">
-      ${shirt ? '<button class="text-link fitting-reset" type="button" data-studio-reset="summary">Restaurar visual</button>' : ''}
+      ${shirt || shoe ? '<button class="text-link fitting-reset" type="button" data-studio-reset="summary">Restaurar visual</button>' : ''}
       <a class="text-link" href="${shirt ? catalogLink(shirt) : '#/catalogo'}">Ver produtos</a>
       <button type="button" class="text-link fitting-reset" data-studio-download disabled>Baixar meu look</button>
     </div>`;
 }
 
 function savedRows(rows) {
-  return rows.length ? `<ul>${rows.map(row=>`<li data-look-row="${escape(row.id)}"><div><strong>${escape(row.name)}</strong><small>${artDescription(row.character,row.pose)}${row.clothes.camiseta?' · '+byId(row.clothes.camiseta).name:''}</small></div>
+  return rows.length ? `<ul>${rows.map(row=>`<li data-look-row="${escape(row.id)}"><div><strong>${escape(row.name)}</strong><small>${[artDescription(row.character,row.pose),byId(row.clothes.camiseta)?.name,sneakerById(row.clothes.tenis)?.name].filter(Boolean).join(' · ')}</small></div>
     <div class="studio-actions"><button type="button" class="button" data-look-action="restore">Restaurar</button><button type="button" class="button" data-look-action="edit">Editar ou renomear</button><button type="button" class="button" data-look-action="download">Baixar PNG</button><button type="button" class="button" data-look-action="delete">Excluir</button></div></li>`).join('')}</ul>`
     : '<p class="muted">Você ainda não tem looks salvos.</p>';
 }
@@ -155,10 +165,11 @@ export function mountStudio(root, params) {
   const controller=new AbortController();
   const {signal}=controller;
   let preset=Object.hasOwn(presets,params.get('estilo'))?params.get('estilo'):'';
-  let look=normalizeLook({clothes:{camiseta:params.get('produto') || presets[preset]?.shirt}});
+  let look=normalizeLook({character:params.get('modelo'),clothes:{camiseta:params.get('produto') || presets[preset]?.shirt}});
   if(params.has('produto')) preset='';
-  let filter='all', segment='', type='', color='', q='', size='', name='', editing=null, renderId=0;
+  let filter='all', segment='', type='', color='', q='', fit='', size='', name='', editing=null, renderId=0;
   let displayed = null;
+  let lastValid = null;
   const feedback=$(root,'[data-studio-status]');
   function status(message) {
     feedback.textContent=message;
@@ -166,27 +177,32 @@ export function mountStudio(root, params) {
   function updateWardrobe() {
     const list=$(root,'[data-studio-list]');
     const priorScroll=list.querySelector('.fitting-shirts')?.scrollTop ?? 0;
-    list.innerHTML=wardrobeItems(look,filterProducts({q,segment,type,color,availability:filter==='available'?'ready':''}),displayed?.frames.every(frame=>frame.fitted));
+    const tops=type==='tenis'?[]:filterProducts({q,segment,type,color,fit,availability:filter==='available'?'ready':''});
+    const showShoes=type==='tenis'||(!type&&!segment&&!fit&&filter==='all');
+    const shoes=showShoes?sneakers.filter(shoe=>(!color||shoe.color===color)&&normalizeSearch(shoe.name+' '+shoe.color+' tenis').includes(normalizeSearch(q))):[];
+    list.innerHTML=wardrobeItems(look,tops,shoes,displayed);
     const shirts=list.querySelector('.fitting-shirts');
     if(shirts)shirts.scrollTop=priorScroll;
   }
-  $(root,'[data-studio-controls]').innerHTML=controls(filter,segment,type,color,q);
+  $(root,'[data-studio-controls]').innerHTML=controls(filter,segment,type,color,q,fit);
   function render(focusSelector) {
     const version=++renderId;
+    const requestedLook=normalizeLook(look);
     displayed=null;
     const shirt=byId(look.clothes.camiseta);
+    const shoe=sneakerById(look.clothes.tenis);
     const frames=resolveFrames(look.character,look.pose,look.clothes);
     $(root,'[data-studio-model]').innerHTML=modelControls(look);
     updateWardrobe();
     const preview=$(root,'[data-studio-stage]');
     const label=artDescription(look.character,look.pose);
+    const fitted=Boolean(shirt && frames.every(frame=>frame.fitted));
     const next = document.createElement('div');
     next.innerHTML=stage(frames,label);
     if (!preview.firstElementChild) preview.innerHTML=stage(resolveFrames(look.character,look.pose,{}),label);
-    const fitted=Boolean(shirt && frames.every(frame=>frame.fitted));
     const compatibility=fitted?'Aplicando a prévia da peça…':statusText(shirt,frames);
     if($(root,'[data-studio-compatibility]').textContent!==compatibility) $(root,'[data-studio-compatibility]').textContent=compatibility;
-    $(root,'[data-studio-summary]').innerHTML=summary(shirt,editing,size,label);
+    $(root,'[data-studio-summary]').innerHTML=summary(shirt,shoe,editing,size,label);
     $(root,'#fitting-name').value=name;
     const rows=readLooks();
     $(root,'[data-studio-saved]').innerHTML=savedRows(rows);
@@ -199,13 +215,29 @@ export function mountStudio(root, params) {
     Promise.all([...next.querySelectorAll('img')].map(image=>image.decode())).then(()=>{
       if(signal.aborted || version!==renderId)return;
       preview.replaceChildren(next.firstElementChild);
-      displayed={frames,label,shirt};
+      displayed={frames,label,shirt,look:requestedLook};
+      lastValid=displayed;
       $(root,'[data-studio-download]').disabled=false;
-      $(root,'[data-studio-compatibility]').textContent=statusText(shirt,frames);
+      const shoeFitted=shoe && frames.every(frame=>frame.shoeFitted);
+      $(root,'[data-studio-compatibility]').textContent=[
+        shirt||!shoe?statusText(shirt,frames):'',
+        shoe?(shoeFitted?shoe.name+' aplicado.':shoe.name+' sem arte para este modelo e pose. A prévia mantém o calçado original.'):'',
+      ].filter(Boolean).join(' ');
       const badge=$(root,'.fitting-selected-label');
       if(fitted && badge)badge.textContent='Equipado';
+      const shoeBadge=$(root,'[data-sneaker-badge]');
+      if(shoeFitted && shoeBadge)shoeBadge.textContent='Equipado';
     }).catch(()=>{
       if(signal.aborted || version!==renderId)return;
+      if(lastValid) {
+        look=lastValid.look;
+        displayed=lastValid;
+        $(root,'[data-studio-model]').innerHTML=modelControls(look);
+        $(root,'[data-studio-summary]').innerHTML=summary(lastValid.shirt,sneakerById(look.clothes.tenis),editing,size,lastValid.label);
+        $(root,'#fitting-name').value=name;
+        $(root,'[data-studio-download]').disabled=false;
+        updateWardrobe();
+      }
       $(root,'[data-studio-compatibility]').textContent='A arte não carregou. A última prévia continua visível.';
     });
   }
@@ -221,8 +253,14 @@ export function mountStudio(root, params) {
     else {
       if (id==='fitting-filter') filter=value;
       else if (id==='fitting-segment') segment=value;
-      else if (id==='fitting-type') type=value;
+      else if (id==='fitting-type') {
+        if(type==='tenis'||value==='tenis') color='';
+        type=value;
+        $(root,'[data-studio-controls]').innerHTML=controls(filter,segment,type,color,q,fit);
+        $(root,'#fitting-type').focus();
+      }
       else if (id==='fitting-color') color=value;
+      else if (id==='fitting-fit') fit=value;
       else return;
       updateWardrobe();
       return;
@@ -246,16 +284,30 @@ export function mountStudio(root, params) {
     const button=event.target.closest('button');
     if(!button)return;
     if(button.hasAttribute('data-shirt')){
-      look=normalizeLook({...look,clothes:{camiseta:button.dataset.shirt}});
+      const clothes={...look.clothes,camiseta:button.dataset.shirt};
+      const nextFrames=resolveFrames(look.character,look.pose,clothes);
+      if(displayed?.frames.every(frame=>frame.fitted) && !nextFrames.every(frame=>frame.fitted)) {
+        $(root,'[data-studio-compatibility]').textContent=statusText(byId(clothes.camiseta),nextFrames).replace(' A peça fica na composição, separada da prévia.','')+' A composição atual foi mantida.';
+        return;
+      }
+      look=normalizeLook({...look,clothes});
       preset='';size='';
       render('[data-shirt="'+button.dataset.shirt+'"]');
+    } else if(button.hasAttribute('data-sneaker')) {
+      look=normalizeLook({...look,clothes:{...look.clothes,tenis:button.dataset.sneaker}});
+      preset='';
+      render('[data-sneaker="'+button.dataset.sneaker+'"]');
+    } else if(button.hasAttribute('data-studio-remove')) {
+      look=normalizeLook({...look,clothes:{...look.clothes,[button.dataset.studioRemove]:''}});
+      preset='';
+      render('#fitting-name');
     } else if(button.hasAttribute('data-studio-reset')) {
       look=normalizeLook({...look,pose:'frente',clothes:{}});
       preset='';size='';
       render('#fitting-character');
     } else if(button.dataset.studioPreset) {
       preset=button.dataset.studioPreset;
-      look=normalizeLook({...look,pose:'frente',clothes:{camiseta:presets[preset].shirt}});
+      look=normalizeLook({...look,pose:'frente',clothes:preset==='original'?{}:{...look.clothes,camiseta:presets[preset].shirt}});
       size='';
       render('#fitting-preview-title');
       $(root,'#fitting-preview-title').scrollIntoView({block:'start'});
